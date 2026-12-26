@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "name": "20machine_30action_absolute_eef_600eps_2026-08-14_hai-machine",
+  "seed": 20260814,
+  "fps": 20,
+  "camera_resolution": 224,
+  "video_codec": "libx264",
+  "video_crf": 18,
+  "machine_count": 20,
+  "templates_per_machine": {
+    "wrist_play": 10,
+    "tabletop_push": 10,
+    "physical_pick_place": 10
+  },
+  "episode_count": 600,
+  "pairing": "The same 30 scene/action templates are replayed for every machine configuration.",
+  "action_schema": {
+    "type": "absolute_eef_pose_and_gripper",
+    "dimension": 7,
+    "fields": [
+      "eef_target_x_m",
+      "eef_target_y_m",
+      "eef_target_z_m",
+      "eef_target_axis_x_rad",
+      "eef_target_axis_y_rad",
+      "eef_target_axis_z_rad",
+      "gripper_absolute_closure"
+    ],
+    "note": "No delta EEF command is stored. The simulator-only feedback controller converts each absolute target to LIBERO OSC input."
+  },
+  "machine_parameters": {
+    "affected_arm_joint_indices_zero_based": [5, 6],
+    "joint_initial_offset_deg": [-20.0, 20.0],
+    "joint_response_scale": [0.75, 1.25],
+    "gripper_absolute_closure_gain": [0.5, 1.25],
+    "sampling": "deterministic Latin-hypercube"
+  },
+  "wrist_play": {
+    "anchor_x_m": [-0.16, 0.02],
+    "anchor_y_m": [-0.16, 0.16],
+    "anchor_z_m": [0.94, 1.04],
+    "active_frames": [64, 88],
+    "rotation_amplitude_deg": [10.0, 34.0],
+    "includes_gripper_open_close": true
+  },
+  "tabletop_push": {
+    "object_x_m": [-0.17, -0.08],
+    "object_y_m": [-0.11, 0.11],
+    "direction_deg": [-16.0, 16.0],
+    "eef_start_offset_m": [0.055, 0.065],
+    "eef_travel_m": [0.105, 0.13],
+    "target_eef_speed_m_per_s": [0.065, 0.1],
+    "gripper_absolute_closure": 0.5,
+    "note": "Approximately twice the speed of the initial 60-frame light-push preview."
+  },
+  "physical_pick_place": {
+    "source_plate_x_m": [-0.18, -0.08],
+    "source_plate_y_m": [-0.13, 0.13],
+    "target_plate_x_m": [0.04, 0.15],
+    "target_plate_y_m": [-0.14, 0.14],
+    "minimum_plate_center_separation_m": 0.18,
+    "grasp_absolute_closure": [0.4, 1.0],
+    "grasp_closure_sampling": "10 evenly spaced targets, permuted across the 10 scene templates",
+    "physics_only": true
+  },
+  "output": "data/various_machine_dynamics/libero_20machine_30action_absolute_eef_600eps_lerobot_2026-08-14_hai-machine"
+}

@@ -1,0 +1,17 @@
+{
+  "purpose": "Compare fixed exogenous switch times without changing any action template; experiment only.",
+  "base_config": "configs/libero_event80_fixed_actions_main120_mjpeg_2026-11-08_hai-machine.json",
+  "experiment_driver": "scripts/test_libero_push_box_timevarying_friction_2026-11-08_hai-machine.py",
+  "output_root": "outputs/pushbox/friction_switch_timing_84_85_90_2026-11-08_hai-machine",
+  "candidate_frames": [84, 85, 90],
+  "action_ids": [0, 1, 2, 3, 6, 9],
+  "constant_frictions": [0.005, 0.15],
+  "friction_pairs": [{"before": 0.005, "after": 0.2}, {"before": 0.15, "after": 0.005}],
+  "expected_rollouts": 48,
+  "moving_speed_threshold_mps": 0.03,
+  "motion_window_m": 0.5,
+  "training_end_frame_index": 105,
+  "minimum_visible_position_effect_m": 0.005,
+  "minimum_visible_velocity_effect_mps": 0.05,
+  "formal_collection_authorized": false
+}

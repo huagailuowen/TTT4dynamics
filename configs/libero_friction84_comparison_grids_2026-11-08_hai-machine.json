@@ -1,0 +1,42 @@
+{
+  "purpose":"Viewing-only matched video grids; never use labeled grid videos as training data.",
+  "source_root":"outputs/pushbox/friction_pairs84_expanded_2026-11-08_hai-machine",
+  "tilt_audit_root":"outputs/pushbox/tilt_fixed_actions_20env_2026-11-08_hai-machine/equivalence_audit",
+  "output_root":"outputs/pushbox/friction84_comparison_grids_2026-11-08_hai-machine",
+  "start_frame":65,
+  "end_frame_exclusive":120,
+  "switch_frame":84,
+  "source_fps":20,
+  "playback_fps":10,
+  "source_image_size":224,
+  "poster_frame":96,
+  "display_codec":"libvpx-vp9",
+  "display_container":"webm",
+  "display_crf":18,
+  "display_all_keyframes":true,
+  "master_grid":true,
+  "pages":[
+    {"id":"braking","title":"BRAKING","subtitle":"Same action; larger friction after frame84","cases":[
+      {"before":0.05,"after":0.2,"A":0.08}, {"before":0.05,"after":0.2,"A":0.11},
+      {"before":0.05,"after":0.2,"A":0.14}, {"before":0.05,"after":0.2,"A":0.17},
+      {"before":0.05,"after":0.2,"A":0.26}, {"before":0.05,"after":0.2,"A":0.32}
+    ]},
+    {"id":"longer_glide","title":"LONGER GLIDE","subtitle":"Same action; lower friction preserves more motion","cases":[
+      {"before":0.08,"after":0.005,"A":0.08}, {"before":0.08,"after":0.005,"A":0.14},
+      {"before":0.08,"after":0.005,"A":0.17}, {"before":0.08,"after":0.005,"A":0.21},
+      {"before":0.08,"after":0.005,"A":0.26}, {"before":0.08,"after":0.005,"A":0.36}
+    ]},
+    {"id":"mixed","title":"GENTLE / MIXED","subtitle":"Different changes, action strengths and visible effects","cases":[
+      {"before":0.02,"after":0.005,"A":0.14}, {"before":0.02,"after":0.08,"A":0.17},
+      {"before":0.05,"after":0.1,"A":0.21}, {"before":0.05,"after":0.02,"A":0.26},
+      {"before":0.08,"after":0.02,"A":0.34}, {"before":0.12,"after":0.02,"A":0.36}
+    ]},
+    {"id":"strong_and_limits","title":"STRONG / LIMITS","subtitle":"Includes valid strongest actions and explicitly excluded counterexamples","cases":[
+      {"before":0.12,"after":0.02,"A":0.5}, {"before":0.12,"after":0.2,"A":0.5},
+      {"before":0.12,"after":0.2,"A":0.34},
+      {"before":0.12,"after":0.02,"A":0.14,"note":"EXCLUDED: already stopped"},
+      {"before":0.05,"after":0.2,"A":0.5,"note":"EXCLUDED: beyond 50cm before switch"},
+      {"select_recontact":true,"note":"EXCLUDED: re-contact flag"}
+    ]}
+  ]
+}

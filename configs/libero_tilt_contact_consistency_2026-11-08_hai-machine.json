@@ -1,0 +1,25 @@
+{
+  "purpose":"Native-step collision diagnosis and explicitly intervened causal experiments; not a formal training dataset.",
+  "base_config":"configs/libero_event80_fixed_actions_main120_mjpeg_2026-11-08_hai-machine.json",
+  "tilt_dataset":"data/pushbox/libero_push_box_tilt_fixed_actions_20env_200eps_main120_mjpeg_lerobot_2026-11-08_hai-machine",
+  "tilt_audit":"outputs/pushbox/tilt_fixed_actions_20env_2026-11-08_hai-machine/equivalence_audit",
+  "output_root":"outputs/pushbox/tilt_contact_consistency_2026-11-08_hai-machine",
+  "cases":[{"environment_id":18,"action_id":9},{"environment_id":19,"action_id":9},{"environment_id":14,"action_id":9},{"environment_id":14,"action_id":8},{"environment_id":0,"action_id":9},{"environment_id":15,"action_id":8}],
+  "extra_intervention_case":{"environment_id":18,"action_id":9},
+  "native_capture_first_frame":68,
+  "native_capture_last_frame":90,
+  "active_robot_contact_normal_force_threshold_N":0.001,
+  "release_confirmation_s":0.006,
+  "gravity_activation_frame":70,
+  "protocols":["flat_reference","native_tilt","matched_contact_then_tilt"],
+  "extra_protocols":["precontact_state_match","release_velocity_match"],
+  "protocol_notes":{
+    "flat_reference":"Vertical gravity and exact equivalent friction throughout.",
+    "native_tilt":"Original base friction, object-only tilt force from frame70; must reproduce existing tilt rollout.",
+    "matched_contact_then_tilt":"Use the flat equivalent-friction mechanics through the reference primary collision plus6ms release confirmation, then restore base friction and tilt force without changing any state or action. This is a controlled hybrid environment, not constant-tilt collision physics.",
+    "precontact_state_match":"Oracle one-shot copy of target pose, velocity and target solver warm-start just before the reference first active contact; retain true tilt contact parameters.",
+    "release_velocity_match":"Oracle one-shot target 6D velocity overwrite after both original collisions have released. Keep the target pose unchanged, record momentum/energy intervention. Not natural physics."
+  },
+  "formal_collection_authorized":false,
+  "expected_rollouts":20
+}

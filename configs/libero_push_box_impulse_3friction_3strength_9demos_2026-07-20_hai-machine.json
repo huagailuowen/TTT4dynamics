@@ -1,0 +1,121 @@
+{
+  "name": "libero_push_box_impulse_3friction_3strength_9demos_2026-07-20_hai-machine",
+  "artifact_type": "video_demo_only_not_a_training_dataset",
+  "output": "outputs/pushbox/demos/libero_push_box_impulse_3friction_3strength_9demos_2026-07-20_hai-machine",
+  "seed": 2026072039,
+  "scene": {
+    "friction_values": [0.02, 0.08, 0.15],
+    "camera_resolution": 224,
+    "fps": 20,
+    "video_fps": 40,
+    "video_crf": 18,
+    "controller_scale": 4.0,
+    "contact_z_m": 0.915,
+    "target_visible": false,
+    "event_triggered_collision_override": false,
+    "physics_collision_policy": "natural_mujoco_contacts_only"
+  },
+  "planner": {
+    "safe_box_x_m": [-0.39, 0.32],
+    "safe_box_y_m": [-0.23, 0.23],
+    "eef_x_m": [-0.45, 0.34],
+    "eef_y_m": [-0.28, 0.28],
+    "approach_z_m": 1.04,
+    "approach_steps": 35,
+    "descend_steps": 35,
+    "lift_steps": 12,
+    "inter_segment_settle_steps": 35,
+    "initial_hold_steps": 8,
+    "final_hold_steps": 20
+  },
+  "recipe": {
+    "friction_count": 3,
+    "strengths_per_friction": 3,
+    "strength_labels": ["gentle", "medium", "maximum"],
+    "action_scheduler": "0.5A first frame, then A until contact/object motion, hold A for the configured frames, brake and gently clear",
+    "formal_dataset_gate": "Do not collect 300 episodes until actual contact, speed, release, and displacement are acceptable in this matrix."
+  },
+  "episodes": [
+    {
+      "name": "mu0020_gentle_A010",
+      "description": "Low friction, deliberately gentle impulse A=0.10.",
+      "friction_mu": 0.02,
+      "strength": "gentle",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 0.0, "profile": "contact_latched_impulse", "peak": 0.10, "steps": 10, "max_precontact_steps": 30, "hold_after_contact": 2, "backoff_action": 0.06, "approach_offset_m": 0.095, "expected_box_travel_m": 0.10}
+      ]
+    },
+    {
+      "name": "mu0020_medium_A028",
+      "description": "Low friction, medium impulse A=0.28.",
+      "friction_mu": 0.02,
+      "strength": "medium",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 10.0, "profile": "contact_latched_impulse", "peak": 0.28, "steps": 10, "max_precontact_steps": 22, "hold_after_contact": 2, "backoff_action": 0.08, "approach_offset_m": 0.125, "expected_box_travel_m": 0.30}
+      ]
+    },
+    {
+      "name": "mu0020_maximum_A050",
+      "description": "Low friction, maximum abrupt impulse A=0.50 intended to produce long free sliding.",
+      "friction_mu": 0.02,
+      "strength": "maximum",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 5.0, "profile": "contact_latched_impulse", "peak": 0.50, "steps": 10, "max_precontact_steps": 18, "hold_after_contact": 2, "backoff_action": 0.10, "approach_offset_m": 0.160, "expected_box_travel_m": 0.55}
+      ]
+    },
+    {
+      "name": "mu0080_gentle_A025",
+      "description": "Medium friction, gentle impulse A=0.25.",
+      "friction_mu": 0.08,
+      "strength": "gentle",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 0.0, "profile": "contact_latched_impulse", "peak": 0.25, "steps": 10, "max_precontact_steps": 24, "hold_after_contact": 2, "backoff_action": 0.08, "approach_offset_m": 0.110, "expected_box_travel_m": 0.08}
+      ]
+    },
+    {
+      "name": "mu0080_medium_A040",
+      "description": "Medium friction, strong but sub-maximum impulse A=0.40.",
+      "friction_mu": 0.08,
+      "strength": "medium",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 15.0, "profile": "contact_latched_impulse", "peak": 0.40, "steps": 10, "max_precontact_steps": 20, "hold_after_contact": 3, "backoff_action": 0.10, "approach_offset_m": 0.145, "expected_box_travel_m": 0.20}
+      ]
+    },
+    {
+      "name": "mu0080_maximum_A050",
+      "description": "Medium friction, maximum diagonal impulse A=0.50.",
+      "friction_mu": 0.08,
+      "strength": "maximum",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 35.0, "profile": "contact_latched_impulse", "peak": 0.50, "steps": 10, "max_precontact_steps": 18, "hold_after_contact": 3, "backoff_action": 0.10, "approach_offset_m": 0.160, "expected_box_travel_m": 0.24}
+      ]
+    },
+    {
+      "name": "mu0150_gentle_A030",
+      "description": "High friction, lower-strength impulse A=0.30.",
+      "friction_mu": 0.15,
+      "strength": "gentle",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 0.0, "profile": "contact_latched_impulse", "peak": 0.30, "steps": 10, "max_precontact_steps": 22, "hold_after_contact": 3, "backoff_action": 0.08, "approach_offset_m": 0.120, "expected_box_travel_m": 0.05}
+      ]
+    },
+    {
+      "name": "mu0150_medium_A045",
+      "description": "High friction, strong impulse A=0.45.",
+      "friction_mu": 0.15,
+      "strength": "medium",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 20.0, "profile": "contact_latched_impulse", "peak": 0.45, "steps": 10, "max_precontact_steps": 20, "hold_after_contact": 3, "backoff_action": 0.10, "approach_offset_m": 0.150, "expected_box_travel_m": 0.12}
+      ]
+    },
+    {
+      "name": "mu0150_maximum_A050",
+      "description": "High friction, maximum diagonal impulse A=0.50.",
+      "friction_mu": 0.15,
+      "strength": "maximum",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 35.0, "profile": "contact_latched_impulse", "peak": 0.50, "steps": 10, "max_precontact_steps": 18, "hold_after_contact": 4, "backoff_action": 0.10, "approach_offset_m": 0.160, "expected_box_travel_m": 0.16}
+      ]
+    }
+  ]
+}

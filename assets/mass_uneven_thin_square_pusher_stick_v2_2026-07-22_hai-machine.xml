@@ -1,0 +1,27 @@
+<mujoco model="mass_uneven_thin_square_pusher_stick_v2">
+  <asset>
+    <material name="pusher_wood" rgba="0.30 0.62 0.77 1" specular="0.16" shininess="0.30"/>
+    <material name="pusher_grip" rgba="0.08 0.30 0.43 1" specular="0.20" shininess="0.35"/>
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object" pos="0 0 0">
+        <!-- Narrow square shaft: its top meets the physical grip cap at body z=0. -->
+        <geom name="square_stick_collision" type="box" pos="0 0 -0.075" size="0.0075 0.0075 0.075"
+              mass="0.055" friction="1.40 0.01 0.001" solref="0.008 1"
+              contype="1" conaffinity="1" group="0" rgba="0 0 0 0"/>
+        <geom name="square_stick_visual" type="box" pos="0 0 -0.075" size="0.0075 0.0075 0.075"
+              mass="0" contype="0" conaffinity="0" group="1" material="pusher_wood"/>
+        <!-- Ordinary rigid grip cap, dimensioned from the previously validated physical grasp. -->
+        <geom name="square_grip_cap_collision" type="box" pos="0 0 0" size="0.020 0.020 0.012"
+              mass="0.030" friction="1.40 0.01 0.001" solref="0.008 1"
+              contype="1" conaffinity="1" group="0" rgba="0 0 0 0"/>
+        <geom name="square_grip_cap_visual" type="box" pos="0 0 0" size="0.020 0.020 0.012"
+              mass="0" contype="0" conaffinity="0" group="1" material="pusher_grip"/>
+      </body>
+      <site name="bottom_site" pos="0 0 -0.150" size="0.002" rgba="0 0 0 0"/>
+      <site name="top_site" pos="0 0 0.012" size="0.002" rgba="0 0 0 0"/>
+      <site name="horizontal_radius_site" pos="0.020 0.020 0" size="0.002" rgba="0 0 0 0"/>
+    </body>
+  </worldbody>
+</mujoco>

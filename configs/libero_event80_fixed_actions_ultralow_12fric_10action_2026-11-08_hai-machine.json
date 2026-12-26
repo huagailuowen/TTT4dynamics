@@ -1,0 +1,215 @@
+{
+  "purpose": "Targeted test only: every original ultra-low friction mu<=0.02, all ten fixed actions, paired with fresh unmodified old-event physics. Full 800-episode collection remains stopped.",
+  "source_dataset": "data/pushbox/libero_push_box_event_tap_segmented80_10action_hidden_lerobot_A500_offset160_stop_2026-07-05_hai-machine",
+  "source_collector": "scripts/collect_libero_push_box_event_tap_segmented80_10action_lerobot_2026-07-05_hai-machine.py",
+  "seed": 0,
+  "reference_friction": 0.08,
+  "preview_friction_targets": [
+    0.002,
+    0.0036,
+    0.0052,
+    0.0068000000000000005,
+    0.008400000000000001,
+    0.01,
+    0.011600000000000001,
+    0.0132,
+    0.0148,
+    0.0164,
+    0.018000000000000002,
+    0.0196
+  ],
+  "fixed_stop_offsets_from_push_start": [
+    13,
+    10,
+    12,
+    8,
+    7,
+    6,
+    5,
+    5,
+    5,
+    4
+  ],
+  "include_action014_stop12_comparison": false,
+  "action_policy": "Choose one recorded event80 episode per action with the selected fixed stop duration; choose the candidate friction nearest 0.08. Freeze its entire 7D action array, not only dx or the stop frame. Replay it identically in every friction. No event can affect control, duration, filtering or retry behavior.",
+  "initialization": "Snapshot the complete original seeded reset/preposition state at mu=0.08, including the old actual box pose, velocities and controller/gripper reference. Restore that state in all environments; do not move the box to a new nominal pose.",
+  "physics": "Original event80 geometry, mass, friction schedule, controller scaling and collisions. Vertical gravity only; no gravity-field modification or collision ban.",
+  "encoding": {
+    "codec": "ffv1",
+    "container": "matroska",
+    "extension": ".mkv",
+    "pixel_format": "bgr0",
+    "level": "3",
+    "coder": "-2",
+    "context": "0",
+    "gop_size": 1,
+    "slices": "4",
+    "slicecrc": "1",
+    "threads": 1,
+    "retain_raw_images": false
+  },
+  "comparison": "Compare old measured final forward/planar distances against fresh fixed-action rollouts at the same friction and action. Flag table exits and separately report safe-table motion and [65:105] observable motion. A14 stop12 is an explicitly separate diagnostic variant, not a second primary action.",
+  "formal_collection_authorized": false,
+  "approved_action_programs": [
+    {
+      "action": {
+        "action_id": 0,
+        "A": 0.08,
+        "push_steps": 16,
+        "description": "lowest anchor that still reaches from 0.16m offset"
+      },
+      "action_id": 0,
+      "variant": "primary",
+      "key": "action00_primary",
+      "stop_frame": 83,
+      "fixed_stop_offset": 13,
+      "source_episode_index": 420,
+      "source_friction": 0.08,
+      "recorded_action_sha256": "894cb85dc10fbe2340fdbab38f75c610617769548e7ad25efae4a66d4c74c732"
+    },
+    {
+      "action": {
+        "action_id": 1,
+        "A": 0.11,
+        "push_steps": 12,
+        "description": "mid-low"
+      },
+      "action_id": 1,
+      "variant": "primary",
+      "key": "action01_primary",
+      "stop_frame": 80,
+      "fixed_stop_offset": 10,
+      "source_episode_index": 421,
+      "source_friction": 0.08,
+      "recorded_action_sha256": "db118138aef5d1e6711c81e84a4f644a1e80477cdd4a915d897a8d5f38e3b479"
+    },
+    {
+      "action": {
+        "action_id": 2,
+        "A": 0.14,
+        "push_steps": 10,
+        "description": "mid-low dense"
+      },
+      "action_id": 2,
+      "variant": "legacy_stop12_comparison",
+      "key": "action02_legacy_stop12_comparison",
+      "stop_frame": 82,
+      "fixed_stop_offset": 12,
+      "source_episode_index": 422,
+      "source_friction": 0.08,
+      "recorded_action_sha256": "cecd727ff93f08df4d8856c2b705065c28c4c1795770b3a393e4d25fae7f229a"
+    },
+    {
+      "action": {
+        "action_id": 3,
+        "A": 0.17,
+        "push_steps": 10,
+        "description": "mid dense"
+      },
+      "action_id": 3,
+      "variant": "primary",
+      "key": "action03_primary",
+      "stop_frame": 78,
+      "fixed_stop_offset": 8,
+      "source_episode_index": 423,
+      "source_friction": 0.08,
+      "recorded_action_sha256": "ec23193592b0b33ca839113de7df6e44311b00ca6af508e74d39ee70a2d05e04"
+    },
+    {
+      "action": {
+        "action_id": 4,
+        "A": 0.21,
+        "push_steps": 10,
+        "description": "mid dense"
+      },
+      "action_id": 4,
+      "variant": "primary",
+      "key": "action04_primary",
+      "stop_frame": 77,
+      "fixed_stop_offset": 7,
+      "source_episode_index": 424,
+      "source_friction": 0.08,
+      "recorded_action_sha256": "8d925975699a0c472e8786e7a7b3fa11138a46566113771abb4ac52b314c23d0"
+    },
+    {
+      "action": {
+        "action_id": 5,
+        "A": 0.26,
+        "push_steps": 10,
+        "description": "mid-high dense"
+      },
+      "action_id": 5,
+      "variant": "primary",
+      "key": "action05_primary",
+      "stop_frame": 76,
+      "fixed_stop_offset": 6,
+      "source_episode_index": 425,
+      "source_friction": 0.08,
+      "recorded_action_sha256": "35b388f7925a8df665e0cae50e6760df1618a6a02b9405da9565df0ec2706464"
+    },
+    {
+      "action": {
+        "action_id": 6,
+        "A": 0.32,
+        "push_steps": 10,
+        "description": "mid-high dense"
+      },
+      "action_id": 6,
+      "variant": "primary",
+      "key": "action06_primary",
+      "stop_frame": 75,
+      "fixed_stop_offset": 5,
+      "source_episode_index": 426,
+      "source_friction": 0.08,
+      "recorded_action_sha256": "b1eec943b7872fce550d662743898b24910ac6ddf46cb8271f018ea8c03944cb"
+    },
+    {
+      "action": {
+        "action_id": 7,
+        "A": 0.34,
+        "push_steps": 10,
+        "description": "clean high bridge; targeted scan showed no local upward bump"
+      },
+      "action_id": 7,
+      "variant": "primary",
+      "key": "action07_primary",
+      "stop_frame": 75,
+      "fixed_stop_offset": 5,
+      "source_episode_index": 427,
+      "source_friction": 0.08,
+      "recorded_action_sha256": "bff1d864932331f6247e9819437859d18865d43225bec82f59ccb22ae893e30f"
+    },
+    {
+      "action": {
+        "action_id": 8,
+        "A": 0.36,
+        "push_steps": 10,
+        "description": "clean high; replaces unstable A=0.43"
+      },
+      "action_id": 8,
+      "variant": "primary",
+      "key": "action08_primary",
+      "stop_frame": 75,
+      "fixed_stop_offset": 5,
+      "source_episode_index": 428,
+      "source_friction": 0.08,
+      "recorded_action_sha256": "2709ee8f55aaefa22c95d093e85089683fda730e0cfb53b0cd9a1ae953e942a1"
+    },
+    {
+      "action": {
+        "action_id": 9,
+        "A": 0.5,
+        "push_steps": 10,
+        "description": "maximum stable high-force action"
+      },
+      "action_id": 9,
+      "variant": "primary",
+      "key": "action09_primary",
+      "stop_frame": 74,
+      "fixed_stop_offset": 4,
+      "source_episode_index": 429,
+      "source_friction": 0.08,
+      "recorded_action_sha256": "af0a20e5ba9d45ecc88f9ce0078a06aa0db4e527a3208caa006c8478d31c3207"
+    }
+  ]
+}

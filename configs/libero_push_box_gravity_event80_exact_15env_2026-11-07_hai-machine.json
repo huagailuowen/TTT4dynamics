@@ -1,0 +1,35 @@
+{
+  "original_dataset": "data/pushbox/libero_push_box_event_tap_segmented80_10action_hidden_lerobot_A500_offset160_stop_2026-07-05_hai-machine",
+  "original_collector": "scripts/collect_libero_push_box_event_tap_segmented80_10action_lerobot_2026-07-05_hai-machine.py",
+  "environment_blocks": [
+    {"base_mu": 0.02, "effective_mu": [0.004, 0.012, 0.020, 0.028, 0.036]},
+    {"base_mu": 0.06, "effective_mu": [0.045, 0.060, 0.075, 0.090, 0.105]},
+    {"base_mu": 0.15, "effective_mu": [0.120, 0.135, 0.150, 0.175, 0.200]}
+  ],
+  "gravity_magnitude_mps2": 9.81,
+  "seed": 0,
+  "legacy_video_codec": "h264",
+  "legacy_video_crf": 18,
+  "legacy_jpeg_quality": 98,
+  "expected_episode_count": 150,
+  "initialization": "Unmodified original reset and 30-step preposition in the original vertical gravity. Set the requested constant gravity immediately before the first recorded action. Never rewrite qpos, qvel, object orientation, height, or controller goals.",
+  "controls": "Execute the original feedback controller and per-rollout event-triggered stop, not a pre-recorded command template. Keep original robot-object collisions, phase lengths, and action-dependent episode lengths.",
+  "encoding": "Use the unmodified original LeRobot JPEG98-to-H264 pipeline, CRF18, GOP2, including its original lookahead/MB-tree. This is a legacy-encoding dataset, not a noleak dataset.",
+  "gates": {
+    "prefix_end_inclusive": 65,
+    "chunk_start": 65,
+    "chunk_end_exclusive": 105,
+    "prefix_frame_mae_max": 0.5,
+    "prefix_frame_psnr_min_db": 40.0,
+    "prefix_eef_error_max_m": 0.0002,
+    "prefix_rotation_error_max_deg": 0.05,
+    "chunk_eef_error_max_m": 0.002,
+    "contact_frame_error_max": 1,
+    "stop_frame_error_max": 1,
+    "visible_object_x_error_max_m": 0.02,
+    "visible_velocity_rmse_abs_mps": 0.03,
+    "visible_velocity_rmse_relative": 0.05,
+    "legacy_state_error_max": 0.000001,
+    "legacy_action_error_max": 0.000001
+  }
+}

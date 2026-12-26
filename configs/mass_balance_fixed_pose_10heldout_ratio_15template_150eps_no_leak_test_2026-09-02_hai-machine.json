@@ -1,0 +1,88 @@
+{
+  "dataset_type": "libero_mass_balance_fixed_pose_10heldout_ratio_15template_no_leak_absolute_eef",
+  "variant": "fixed_pose_paired_action_templates_no_leak",
+  "output": "/home/yininghong/chenyuan/TTT-physics/repos/TTT4dynamics/data/mass_balance/libero_mass_balance_fixed_pose_10heldout_ratio_15template_150eps_no_leak_absolute_eef_test_lerobot_2026-09-02_hai-machine",
+  "repo_id": "libero_mass_balance_fixed_pose_10heldout_ratio_15template_150eps_no_leak_absolute_eef_test_hai_machine",
+  "camera_resolution": 224,
+  "fps": 20,
+  "video_crf": 18,
+  "jpeg_quality": 95,
+  "support_seed": 2026090201,
+  "placement_seed": 2026090202,
+  "right_to_left_mass_ratios": [
+    0.1538930517,
+    0.2332582479,
+    0.3535533906,
+    0.5358867313,
+    0.8122523964,
+    1.2311444133,
+    1.8660659831,
+    2.8284271247,
+    4.2870938501,
+    6.4980191708
+  ],
+  "crossbar_mass_kg": 0.024,
+  "combined_end_mass_kg": 0.18,
+  "end_mass_offset_m": 0.15,
+  "support_bin_count": 15,
+  "support_center_range_m": [
+    -0.104,
+    0.104
+  ],
+  "beam_base_xy_m": [
+    -0.05,
+    0.0
+  ],
+  "beam_front_back_x_offset_range_m": [
+    0.0,
+    0.0
+  ],
+  "beam_left_right_y_offset_range_m": [
+    0.0,
+    0.0
+  ],
+  "fixed_friction_mu": 0.45,
+  "pregrip_settle_steps": 20,
+  "trajectory": {
+    "approach_steps": 44,
+    "approach_ramp_steps": 0,
+    "approach_max_delta_action": 1.0,
+    "insert_steps": 38,
+    "insert_max_delta_action": 0.24,
+    "lift_steps": 44,
+    "lift_max_delta_action": 0.16,
+    "hold_steps": 24,
+    "hold_max_delta_action": 0.16,
+    "staging_backoff_m": 0.115,
+    "gripper_to_support_lever_m": 0.045,
+    "under_beam_rod_center_z_offset_m": 0.026,
+    "lifted_rod_center_z_offset_m": 0.105
+  },
+  "split_role": "heldout_mass_ratio_test",
+  "expected_episode_count": 150,
+  "mass_ratio_sampling": {
+    "role": "heldout_test",
+    "method": "10 log-ratio bin centers over [0.125,8.0], reciprocal-pair symmetric",
+    "overlap_with_training": false
+  },
+  "canonical_beam_z_m": 0.9,
+  "canonicalize_first_frame": true,
+  "video_gop": 1,
+  "action_template": {
+    "beam_axis_world": [
+      0.0,
+      1.0,
+      0.0
+    ],
+    "insertion_axis_world": [
+      1.0,
+      0.0,
+      0.0
+    ],
+    "rod_minus_eef_m": [
+      0.0009117216187626564,
+      0.0009001621047292668,
+      -0.011161432256048931
+    ]
+  }
+}

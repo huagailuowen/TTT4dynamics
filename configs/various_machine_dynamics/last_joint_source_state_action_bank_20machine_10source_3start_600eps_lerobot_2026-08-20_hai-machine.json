@@ -1,0 +1,71 @@
+{
+  "schema_version": "ttt4dynamics.last_joint_source_state_action_bank.v1",
+  "name": "last_joint_source_state_action_bank_20machine_10source_3start_600eps_lerobot_2026-08-20_hai-machine",
+  "seed": 20260820,
+  "episode_layout": {
+    "target_machine_count": 20,
+    "source_action_count_per_target": 10,
+    "random_start_repeats": 3,
+    "expected_episodes": 600,
+    "candidate_order": [
+      "target-matched source",
+      "nominal source",
+      "eight deterministic dynamics-diverse sources"
+    ]
+  },
+  "machine_grid": {
+    "affected_joint_index_zero_based": 6,
+    "initial_offset_deg": [-20.0, -15.0, -10.0, -5.0, -2.5, 2.5, 5.0, 10.0, 15.0, 20.0],
+    "command_response_gain": [1.0, 0.5],
+    "unchanged": ["arm joints 0 through 5", "physical gripper", "object physics"]
+  },
+  "initial_command_perturbation": {
+    "joint_indices_zero_based": [4, 5, 6],
+    "range_deg": [-20.0, 20.0],
+    "sampling": "three-dimensional Latin hypercube over 60 target/repeat blocks",
+    "shared_within_each_target_repeat_block": true
+  },
+  "scene": {
+    "source_plate_xy_m": [-0.18, 0.04],
+    "target_plate_xy_m": [0.04, 0.04],
+    "bddl": "generated_bddl/various_machine_dynamics/STATIC_TWO_PLATE_PNP_centered_close_target_2026-08-20_hai-machine.bddl",
+    "physical_grasp": true,
+    "object_attachment": false,
+    "object_qpos_tracking": false
+  },
+  "action": {
+    "shape": 8,
+    "format": "source-native absolute joint targets in radians plus absolute physical gripper command",
+    "names": [
+      "source_joint_0_target_rad",
+      "source_joint_1_target_rad",
+      "source_joint_2_target_rad",
+      "source_joint_3_target_rad",
+      "source_joint_4_target_rad",
+      "source_joint_5_target_rad",
+      "source_joint_6_target_rad",
+      "gripper_absolute_command"
+    ],
+    "replay": "open loop on target dynamics with no online correction"
+  },
+  "timing": {
+    "fps": 20,
+    "accelerated_waypoint_phases": ["approach", "transfer"],
+    "waypoint_stride": 2,
+    "transfer_endpoint_max_substeps": 12,
+    "omitted_phases": ["retreat"],
+    "post_release_settle_frames": 20
+  },
+  "recording": {
+    "resolution": [224, 224],
+    "cameras": ["agentview", "robot0_eye_in_hand"],
+    "video_codec": "h264",
+    "video_crf": 18,
+    "dataset_format": "LeRobot"
+  },
+  "integrity": {
+    "source_program_must_succeed_on_its_own_dynamics": true,
+    "target_failures_are_recorded_not_skipped": true,
+    "preserve_all_600_episode_slots": true
+  }
+}

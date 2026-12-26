@@ -1,0 +1,43 @@
+{
+  "experiment": "Fifteen fixed-scene gravity-direction environments with ten shared fric80 straight-push actions",
+  "source_script": "scripts/collect_libero_push_box_event_tap_segmented80_10action_lerobot_2026-07-05_hai-machine.py",
+  "shared_action_reference_root": "outputs/pushbox/gravity_tilt_equivalent_friction_5pair_mu008_2026-11-06_hai-machine",
+  "base_friction_mu": 0.08,
+  "canonical_reference_mu": 0.08,
+  "gravity_magnitude_mps2": 9.81,
+  "environment_blocks": [
+    {"base_friction_mu": 0.02, "equivalent_frictions": [0.004, 0.012, 0.020, 0.028, 0.036]},
+    {"base_friction_mu": 0.06, "equivalent_frictions": [0.045, 0.060, 0.075, 0.090, 0.105]},
+    {"base_friction_mu": 0.15, "equivalent_frictions": [0.120, 0.135, 0.150, 0.175, 0.200]}
+  ],
+  "angle_rule": "theta = atan(mu) - asin(mu_eff / sqrt(1 + mu**2)); radians internally",
+  "equivalent_mu_rule": "mu_eff = mu*cos(theta) - sin(theta), for positive-x free sliding only",
+  "geometry_policy": "Change gravity direction only; preserve table, robot, cameras, lighting, object mass, geometry, and canonical initial state",
+  "actions": [
+    {"action_id": 0, "A": 0.080, "push_steps": 16},
+    {"action_id": 1, "A": 0.110, "push_steps": 12},
+    {"action_id": 2, "A": 0.140, "push_steps": 10},
+    {"action_id": 3, "A": 0.170, "push_steps": 10},
+    {"action_id": 4, "A": 0.210, "push_steps": 10},
+    {"action_id": 5, "A": 0.260, "push_steps": 10},
+    {"action_id": 6, "A": 0.320, "push_steps": 10},
+    {"action_id": 7, "A": 0.340, "push_steps": 10},
+    {"action_id": 8, "A": 0.360, "push_steps": 10},
+    {"action_id": 9, "A": 0.500, "push_steps": 10}
+  ],
+  "seed": 0,
+  "fps": 20,
+  "camera_resolution": 224,
+  "canonical_object_quaternion_wxyz": [0.0, 0.0, 0.0, 1.0],
+  "recorded_push_frames": 240,
+  "recorded_rest_frames": 200,
+  "rest_limits": {"maximum_xy_displacement_m": 0.001, "maximum_final_second_speed_mps": 0.001},
+  "expected_environment_count": 15,
+  "expected_action_count": 10,
+  "expected_episode_count": 150,
+  "target_visible": false,
+  "release_policy": "Reuse existing A=0.17 and A=0.32 reference templates. Calibrate remaining fric80 templates once at flat mu=0.08. Replay identical complete commands and release frames in every environment; disable robot-object contact after release, preserving table contact.",
+  "encoding": "All-I H.264, fixed QP18, no B frames, no lookahead, no MB-tree; preserve original PNG frames",
+  "action_format": "Original FastWAM/LeRobot seven-dimensional delta EEF action; gripper mapped to gripper_open",
+  "formal_dataset_started": true
+}

@@ -1,0 +1,3670 @@
+{
+  "experiment": "LIBERO-Plus 30-background x 3-friction x 10-action event80 matched-physics LeRobot dataset",
+  "source_physics_dataset": "data/pushbox/libero_push_box_event_tap_segmented80_10action_hidden_lerobot_A500_offset160_stop_2026-07-05_hai-machine",
+  "source_visual_preview": "outputs/pushbox/libero_plus_15background_object_combinations_preview_2026-08-05_hai-machine",
+  "target_visible": false,
+  "split": "hidden_straight_event80_matched_physics_30background_3friction_10action",
+  "camera_resolution": 224,
+  "fps": 20,
+  "friction_schedule": {
+    "description": "Three representative event80 friction levels; visual environment is independent of dynamics",
+    "expected_count": 3,
+    "segments": [
+      {
+        "start": 0.02,
+        "stop": 0.02,
+        "count": 1,
+        "endpoint": true
+      },
+      {
+        "start": 0.10,
+        "stop": 0.10,
+        "count": 1,
+        "endpoint": true
+      },
+      {
+        "start": 0.18,
+        "stop": 0.18,
+        "count": 1,
+        "endpoint": true
+      }
+    ]
+  },
+  "actions": [
+    {
+      "action_id": 0,
+      "A": 0.08,
+      "push_steps": 16,
+      "description": "lowest segmented80 anchor that reaches from 0.16 m offset"
+    },
+    {
+      "action_id": 1,
+      "A": 0.11,
+      "push_steps": 12,
+      "description": "segmented80 mid-low"
+    },
+    {
+      "action_id": 2,
+      "A": 0.14,
+      "push_steps": 10,
+      "description": "segmented80 mid-low dense"
+    },
+    {
+      "action_id": 3,
+      "A": 0.17,
+      "push_steps": 10,
+      "description": "segmented80 mid dense"
+    },
+    {
+      "action_id": 4,
+      "A": 0.21,
+      "push_steps": 10,
+      "description": "segmented80 middle preview anchor"
+    },
+    {
+      "action_id": 5,
+      "A": 0.26,
+      "push_steps": 10,
+      "description": "segmented80 mid-high dense"
+    },
+    {
+      "action_id": 6,
+      "A": 0.32,
+      "push_steps": 10,
+      "description": "segmented80 mid-high dense"
+    },
+    {
+      "action_id": 7,
+      "A": 0.34,
+      "push_steps": 10,
+      "description": "segmented80 clean high bridge"
+    },
+    {
+      "action_id": 8,
+      "A": 0.36,
+      "push_steps": 10,
+      "description": "segmented80 clean high"
+    },
+    {
+      "action_id": 9,
+      "A": 0.5,
+      "push_steps": 10,
+      "description": "segmented80 maximum stable high-force action"
+    }
+  ],
+  "preview": {
+    "frictions": [
+      0.02,
+      0.1,
+      0.18
+    ],
+    "action_ids": [
+      0,
+      4,
+      9
+    ],
+    "expected_episode_count": 270,
+    "comparison_video_layout": "30 visual environments; preview mode is not collected for this approved formal run"
+  },
+  "formal": {
+    "environment_count": 30,
+    "episodes_per_environment": 30,
+    "expected_episode_count": 900,
+    "enabled_only_after_preview_approval": false
+  },
+  "segmented80_control": {
+    "contact_offset_x_m": -0.16,
+    "approach_steps": 35,
+    "descend_steps": 35,
+    "profile_rule": "[0.5] + [1.0] * (push_steps - 3) + [0.5, 0.0]",
+    "contact_move_m": 0.001,
+    "contact_speed_mps": 0.03,
+    "trigger_vx_ratio": 2.2,
+    "max_contact_hold": 3,
+    "hold_after_contact": 0,
+    "after_mode": "stop"
+  },
+  "canonical_physics": {
+    "source": "compiled classic segmented80 cream_cheese_1 probe on this machine",
+    "configured_init_xy_m": [
+      -0.245,
+      -0.035
+    ],
+    "compiled_initial_free_joint_qpos": [
+      -0.27096511458805767,
+      -0.02847272505424355,
+      0.935,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "robot_arm_joint_qpos": [
+      0.0,
+      -0.161037389,
+      0.0,
+      -2.44459747,
+      0.0,
+      2.2267522,
+      0.7853981633974483
+    ],
+    "robot_gripper_joint_qpos": [
+      0.020833,
+      -0.020833
+    ],
+    "robot_reset_eef_xyz_m": [
+      -0.2084646605658236,
+      0.0,
+      1.1732794757296403
+    ],
+    "body_mass_kg": 0.006193808164454399,
+    "body_inertia_kg_m2": [
+      0.00000434440839921837,
+      0.000003569412694767001,
+      0.0000011047214138871006
+    ],
+    "body_ipos_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "body_iquat_wxyz": [
+      0.7071067811865476,
+      0.0,
+      0.7071067811865476,
+      0.0
+    ],
+    "collision_type": "box",
+    "collision_half_size_local_m": [
+      0.008936,
+      0.021336,
+      0.040608
+    ],
+    "collision_pos_local_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collision_quat_local_wxyz": [
+      0.7071067811865476,
+      0.0,
+      0.7071067811865476,
+      0.0
+    ],
+    "collision_solref": [
+      0.001,
+      1.0
+    ],
+    "collision_solimp": [
+      0.998,
+      0.998,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "collision_condim": 3,
+    "collision_margin_m": 0.0,
+    "collision_gap_m": 0.0,
+    "friction_torsional": 0.004,
+    "friction_rolling": 0.0001,
+    "table_geometry_and_friction": "unchanged from the classic segmented80 LIBERO scene"
+  },
+  "environments": [
+    {
+      "environment_index": 0,
+      "environment_id": "env00_bg00_plus_kitchen_classic_wood",
+      "source_preview_case": "30background_matched_physics_visual_00",
+      "background_preset_id": "bg00_plus_kitchen_classic_wood",
+      "object_variant": {
+        "object_id": 0,
+        "name": "official_hope_butter",
+        "display_name": "Butter Box",
+        "bddl_type": "butter",
+        "asset_xml": "stable_hope_objects/butter/butter.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.00871,
+          0.01977,
+          0.03809
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 0,
+      "matched_background_preset": {
+        "preset_id": "bg00_plus_kitchen_classic_wood",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style.xml",
+        "floor_style": "tile_grigia_caldera",
+        "wall_style": "gray-plaster",
+        "table_texture_file": "textures/martin_novak_wood_table.png",
+        "table_rgb": [
+          0.63,
+          0.49,
+          0.35
+        ],
+        "lighting": {
+          "name": "neutral_daylight",
+          "diffuse_scale": 1,
+          "ambient_scale": 1,
+          "specular_scale": 1,
+          "diffuse_tint": [
+            1,
+            1,
+            1
+          ],
+          "ambient_tint": [
+            1,
+            1,
+            1
+          ],
+          "specular_tint": [
+            1,
+            1,
+            1
+          ],
+          "position_offset_m": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 1,
+      "environment_id": "env01_bg01_plus_kitchen_brick",
+      "source_preview_case": "30background_matched_physics_visual_01",
+      "background_preset_id": "bg01_plus_kitchen_brick",
+      "object_variant": {
+        "object_id": 1,
+        "name": "official_hope_cream_cheese",
+        "display_name": "Cream Cheese Box",
+        "bddl_type": "cream_cheese",
+        "asset_xml": "stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.008936,
+          0.021336,
+          0.040608
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 1,
+      "matched_background_preset": {
+        "preset_id": "bg01_plus_kitchen_brick",
+        "arena_xml": "scenes/kitchen_bg_Bricks02_COL_VAR1_6K.xml",
+        "floor_style": "brick-col",
+        "wall_style": "cream",
+        "table_texture_file": "textures/Bricks02_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.48,
+          0.31,
+          0.24
+        ],
+        "lighting": {
+          "name": "bright_cool",
+          "diffuse_scale": 1.18,
+          "ambient_scale": 1.35,
+          "specular_scale": 0.9,
+          "diffuse_tint": [
+            0.92,
+            0.97,
+            1
+          ],
+          "ambient_tint": [
+            0.9,
+            0.96,
+            1
+          ],
+          "specular_tint": [
+            0.95,
+            0.98,
+            1
+          ],
+          "position_offset_m": [
+            0.2,
+            -0.1,
+            0.05
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 2,
+      "environment_id": "env02_bg02_plus_kitchen_cliff",
+      "source_preview_case": "30background_matched_physics_visual_02",
+      "background_preset_id": "bg02_plus_kitchen_cliff",
+      "object_variant": {
+        "object_id": 2,
+        "name": "official_hope_chocolate_pudding",
+        "display_name": "Chocolate Pudding Box",
+        "bddl_type": "chocolate_pudding",
+        "asset_xml": "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.01371,
+          0.02316,
+          0.0401
+        ],
+        "native_collision_pos_local_m": [
+          -0.0005,
+          0.0,
+          0.00063
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 2,
+      "matched_background_preset": {
+        "preset_id": "bg02_plus_kitchen_cliff",
+        "arena_xml": "scenes/kitchen_bg_CliffDesert006_COL_VAR1_HIRES.xml",
+        "floor_style": "cliffde-col",
+        "wall_style": "yellow-linen",
+        "table_texture_file": "textures/CliffDesert006_COL_VAR1_HIRES.png",
+        "table_rgb": [
+          0.52,
+          0.39,
+          0.29
+        ],
+        "lighting": {
+          "name": "soft_warm",
+          "diffuse_scale": 0.82,
+          "ambient_scale": 1.45,
+          "specular_scale": 0.65,
+          "diffuse_tint": [
+            1,
+            0.9,
+            0.78
+          ],
+          "ambient_tint": [
+            1,
+            0.92,
+            0.82
+          ],
+          "specular_tint": [
+            1,
+            0.92,
+            0.85
+          ],
+          "position_offset_m": [
+            -0.15,
+            0.1,
+            0
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 0,
+      "environment_id": "env03_bg03_plus_kitchen_marble",
+      "source_preview_case": "30background_matched_physics_visual_03",
+      "background_preset_id": "bg03_plus_kitchen_marble",
+      "object_variant": {
+        "object_id": 0,
+        "name": "official_hope_butter",
+        "display_name": "Butter Box",
+        "bddl_type": "butter",
+        "asset_xml": "stable_hope_objects/butter/butter.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.00871,
+          0.01977,
+          0.03809
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 3,
+      "matched_background_preset": {
+        "preset_id": "bg03_plus_kitchen_marble",
+        "arena_xml": "scenes/kitchen_bg_Marble01_COL_3K.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "capriccio",
+        "table_texture_file": "textures/Marble01_COL_3K.png",
+        "table_rgb": [
+          0.72,
+          0.70,
+          0.68
+        ],
+        "lighting": {
+          "name": "high_contrast_side",
+          "diffuse_scale": 1.12,
+          "ambient_scale": 0.55,
+          "specular_scale": 1.15,
+          "diffuse_tint": [
+            0.96,
+            0.98,
+            1
+          ],
+          "ambient_tint": [
+            0.9,
+            0.94,
+            1
+          ],
+          "specular_tint": [
+            1,
+            1,
+            1
+          ],
+          "position_offset_m": [
+            0.4,
+            0.2,
+            0
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 1,
+      "environment_id": "env04_bg04_plus_kitchen_tiles",
+      "source_preview_case": "30background_matched_physics_visual_04",
+      "background_preset_id": "bg04_plus_kitchen_tiles",
+      "object_variant": {
+        "object_id": 1,
+        "name": "official_hope_cream_cheese",
+        "display_name": "Cream Cheese Box",
+        "bddl_type": "cream_cheese",
+        "asset_xml": "stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.008936,
+          0.021336,
+          0.040608
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 4,
+      "matched_background_preset": {
+        "preset_id": "bg04_plus_kitchen_tiles",
+        "arena_xml": "scenes/kitchen_bg_Tiles01_COL_VAR1_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "brick-col",
+        "table_texture_file": "textures/Tiles01_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.54,
+          0.49,
+          0.43
+        ],
+        "lighting": {
+          "name": "dim_cool",
+          "diffuse_scale": 0.58,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.05,
+          "diffuse_tint": [
+            0.78,
+            0.88,
+            1
+          ],
+          "ambient_tint": [
+            0.8,
+            0.88,
+            1
+          ],
+          "specular_tint": [
+            0.9,
+            0.95,
+            1
+          ],
+          "position_offset_m": [
+            -0.25,
+            -0.15,
+            -0.05
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 2,
+      "environment_id": "env05_bg05_plus_kitchen_wood",
+      "source_preview_case": "30background_matched_physics_visual_05",
+      "background_preset_id": "bg05_plus_kitchen_wood",
+      "object_variant": {
+        "object_id": 2,
+        "name": "official_hope_chocolate_pudding",
+        "display_name": "Chocolate Pudding Box",
+        "bddl_type": "chocolate_pudding",
+        "asset_xml": "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.01371,
+          0.02316,
+          0.0401
+        ],
+        "native_collision_pos_local_m": [
+          -0.0005,
+          0.0,
+          0.00063
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 5,
+      "matched_background_preset": {
+        "preset_id": "bg05_plus_kitchen_wood",
+        "arena_xml": "scenes/kitchen_bg_WoodFine001_ALBEDO_6K.xml",
+        "floor_style": "woodfine01-a",
+        "wall_style": "cliffde-col",
+        "table_texture_file": "textures/WoodFine001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.50,
+          0.33,
+          0.20
+        ],
+        "lighting": {
+          "name": "bright_diffuse",
+          "diffuse_scale": 1.22,
+          "ambient_scale": 1.6,
+          "specular_scale": 0.55,
+          "diffuse_tint": [
+            1,
+            0.98,
+            0.94
+          ],
+          "ambient_tint": [
+            1,
+            0.98,
+            0.94
+          ],
+          "specular_tint": [
+            1,
+            0.98,
+            0.95
+          ],
+          "position_offset_m": [
+            0,
+            0.25,
+            0.08
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 0,
+      "environment_id": "env06_bg06_plus_kitchen_brick_cardboard",
+      "source_preview_case": "30background_matched_physics_visual_06",
+      "background_preset_id": "bg06_plus_kitchen_brick_cardboard",
+      "object_variant": {
+        "object_id": 0,
+        "name": "official_hope_butter",
+        "display_name": "Butter Box",
+        "bddl_type": "butter",
+        "asset_xml": "stable_hope_objects/butter/butter.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.00871,
+          0.01977,
+          0.03809
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 6,
+      "matched_background_preset": {
+        "preset_id": "bg06_plus_kitchen_brick_cardboard",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_bg_brick.xml",
+        "floor_style": "CardboardPlain001_ALBEDO_6K",
+        "wall_style": "marble01-col",
+        "table_texture_file": "textures/CardboardPlain001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.61,
+          0.49,
+          0.35
+        ],
+        "lighting": {
+          "name": "warm_side",
+          "diffuse_scale": 0.94,
+          "ambient_scale": 0.9,
+          "specular_scale": 0.9,
+          "diffuse_tint": [
+            1,
+            0.84,
+            0.7
+          ],
+          "ambient_tint": [
+            1,
+            0.9,
+            0.8
+          ],
+          "specular_tint": [
+            1,
+            0.9,
+            0.82
+          ],
+          "position_offset_m": [
+            0.45,
+            0,
+            0
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 1,
+      "environment_id": "env07_bg07_plus_kitchen_shadow_denim",
+      "source_preview_case": "30background_matched_physics_visual_07",
+      "background_preset_id": "bg07_plus_kitchen_shadow_denim",
+      "object_variant": {
+        "object_id": 1,
+        "name": "official_hope_cream_cheese",
+        "display_name": "Cream Cheese Box",
+        "bddl_type": "cream_cheese",
+        "asset_xml": "stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.008936,
+          0.021336,
+          0.040608
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 7,
+      "matched_background_preset": {
+        "preset_id": "bg07_plus_kitchen_shadow_denim",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_light_shadow.xml",
+        "floor_style": "FabricDenim003_COL_VAR1_HIRES",
+        "wall_style": "woodfine01-a",
+        "table_texture_file": "textures/FabricDenim003_COL_VAR1_HIRES.png",
+        "table_rgb": [
+          0.18,
+          0.29,
+          0.39
+        ],
+        "lighting": {
+          "name": "overcast",
+          "diffuse_scale": 0.72,
+          "ambient_scale": 1.55,
+          "specular_scale": 0.45,
+          "diffuse_tint": [
+            0.9,
+            0.95,
+            1
+          ],
+          "ambient_tint": [
+            0.92,
+            0.96,
+            1
+          ],
+          "specular_tint": [
+            0.95,
+            0.98,
+            1
+          ],
+          "position_offset_m": [
+            -0.1,
+            0.3,
+            0.12
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 2,
+      "environment_id": "env08_bg08_plus_kitchen_table_marble",
+      "source_preview_case": "30background_matched_physics_visual_08",
+      "background_preset_id": "bg08_plus_kitchen_table_marble",
+      "object_variant": {
+        "object_id": 2,
+        "name": "official_hope_chocolate_pudding",
+        "display_name": "Chocolate Pudding Box",
+        "bddl_type": "chocolate_pudding",
+        "asset_xml": "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.01371,
+          0.02316,
+          0.0401
+        ],
+        "native_collision_pos_local_m": [
+          -0.0005,
+          0.0,
+          0.00063
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 8,
+      "matched_background_preset": {
+        "preset_id": "bg08_plus_kitchen_table_marble",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_table_marble.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "brick-col",
+        "table_texture_file": "textures/Marble01_COL_3K.png",
+        "table_rgb": [
+          0.70,
+          0.68,
+          0.66
+        ],
+        "lighting": {
+          "name": "low_warm",
+          "diffuse_scale": 0.66,
+          "ambient_scale": 0.82,
+          "specular_scale": 0.8,
+          "diffuse_tint": [
+            1,
+            0.76,
+            0.58
+          ],
+          "ambient_tint": [
+            1,
+            0.84,
+            0.68
+          ],
+          "specular_tint": [
+            1,
+            0.86,
+            0.72
+          ],
+          "position_offset_m": [
+            -0.35,
+            0.15,
+            -0.1
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 0,
+      "environment_id": "env09_bg09_plus_kitchen_brick_v2",
+      "source_preview_case": "30background_matched_physics_visual_09",
+      "background_preset_id": "bg09_plus_kitchen_brick_v2",
+      "object_variant": {
+        "object_id": 0,
+        "name": "official_hope_butter",
+        "display_name": "Butter Box",
+        "bddl_type": "butter",
+        "asset_xml": "stable_hope_objects/butter/butter.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.00871,
+          0.01977,
+          0.03809
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 9,
+      "matched_background_preset": {
+        "preset_id": "bg09_plus_kitchen_brick_v2",
+        "arena_xml": "scenes/kitchen_bg_Bricks02_COL_VAR2_6K.xml",
+        "floor_style": "brick-col",
+        "wall_style": "cream",
+        "table_texture_file": "scenes/ph/Bricks02_COL_VAR2_6K.png",
+        "table_rgb": [
+          0.39,
+          0.25,
+          0.20
+        ],
+        "lighting": {
+          "name": "brick_v2_neutral",
+          "diffuse_scale": 0.98,
+          "ambient_scale": 1.08,
+          "specular_scale": 0.72,
+          "diffuse_tint": [
+            1.0,
+            0.93,
+            0.86
+          ],
+          "ambient_tint": [
+            1.0,
+            0.95,
+            0.90
+          ],
+          "specular_tint": [
+            1.0,
+            0.96,
+            0.92
+          ],
+          "position_offset_m": [
+            0.15,
+            -0.2,
+            0.04
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 1,
+      "environment_id": "env10_bg10_plus_kitchen_cliff_v2",
+      "source_preview_case": "30background_matched_physics_visual_10",
+      "background_preset_id": "bg10_plus_kitchen_cliff_v2",
+      "object_variant": {
+        "object_id": 1,
+        "name": "official_hope_cream_cheese",
+        "display_name": "Cream Cheese Box",
+        "bddl_type": "cream_cheese",
+        "asset_xml": "stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.008936,
+          0.021336,
+          0.040608
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 10,
+      "matched_background_preset": {
+        "preset_id": "bg10_plus_kitchen_cliff_v2",
+        "arena_xml": "scenes/kitchen_bg_CliffDesert006_COL_VAR2_HIRES.xml",
+        "floor_style": "cliffde-col",
+        "wall_style": "yellow-linen",
+        "table_texture_file": "scenes/ph/CliffDesert006_COL_VAR2_HIRES.png",
+        "table_rgb": [
+          0.43,
+          0.31,
+          0.23
+        ],
+        "lighting": {
+          "name": "cliff_v2_warm",
+          "diffuse_scale": 0.78,
+          "ambient_scale": 1.28,
+          "specular_scale": 0.55,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.81
+          ],
+          "specular_tint": [
+            1.0,
+            0.90,
+            0.80
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.12,
+            0.02
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 2,
+      "environment_id": "env11_bg11_plus_kitchen_cobblestone_v1",
+      "source_preview_case": "30background_matched_physics_visual_11",
+      "background_preset_id": "bg11_plus_kitchen_cobblestone_v1",
+      "object_variant": {
+        "object_id": 2,
+        "name": "official_hope_chocolate_pudding",
+        "display_name": "Chocolate Pudding Box",
+        "bddl_type": "chocolate_pudding",
+        "asset_xml": "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.01371,
+          0.02316,
+          0.0401
+        ],
+        "native_collision_pos_local_m": [
+          -0.0005,
+          0.0,
+          0.00063
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 11,
+      "matched_background_preset": {
+        "preset_id": "bg11_plus_kitchen_cobblestone_v1",
+        "arena_xml": "scenes/kitchen_bg_Cobblestone01_COL_VAR1_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "gray-plaster",
+        "table_texture_file": "scenes/ph/Cobblestone01_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.42,
+          0.43,
+          0.40
+        ],
+        "lighting": {
+          "name": "cobble_v1_cool",
+          "diffuse_scale": 1.06,
+          "ambient_scale": 0.92,
+          "specular_scale": 0.82,
+          "diffuse_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "ambient_tint": [
+            0.90,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.94,
+            0.98,
+            1.0
+          ],
+          "position_offset_m": [
+            0.28,
+            0.05,
+            0.08
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 0,
+      "environment_id": "env12_bg12_plus_kitchen_cobblestone_v2",
+      "source_preview_case": "30background_matched_physics_visual_12",
+      "background_preset_id": "bg12_plus_kitchen_cobblestone_v2",
+      "object_variant": {
+        "object_id": 0,
+        "name": "official_hope_butter",
+        "display_name": "Butter Box",
+        "bddl_type": "butter",
+        "asset_xml": "stable_hope_objects/butter/butter.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.00871,
+          0.01977,
+          0.03809
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 12,
+      "matched_background_preset": {
+        "preset_id": "bg12_plus_kitchen_cobblestone_v2",
+        "arena_xml": "scenes/kitchen_bg_Cobblestone01_COL_VAR2_6K.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "cream",
+        "table_texture_file": "scenes/ph/Cobblestone01_COL_VAR2_6K.png",
+        "table_rgb": [
+          0.55,
+          0.52,
+          0.46
+        ],
+        "lighting": {
+          "name": "cobble_v2_soft",
+          "diffuse_scale": 0.72,
+          "ambient_scale": 1.42,
+          "specular_scale": 0.48,
+          "diffuse_tint": [
+            1.0,
+            0.96,
+            0.88
+          ],
+          "ambient_tint": [
+            1.0,
+            0.97,
+            0.91
+          ],
+          "specular_tint": [
+            1.0,
+            0.97,
+            0.92
+          ],
+          "position_offset_m": [
+            -0.18,
+            -0.18,
+            0.10
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 1,
+      "environment_id": "env13_bg13_plus_kitchen_tiles_v2",
+      "source_preview_case": "30background_matched_physics_visual_13",
+      "background_preset_id": "bg13_plus_kitchen_tiles_v2",
+      "object_variant": {
+        "object_id": 1,
+        "name": "official_hope_cream_cheese",
+        "display_name": "Cream Cheese Box",
+        "bddl_type": "cream_cheese",
+        "asset_xml": "stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.008936,
+          0.021336,
+          0.040608
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 13,
+      "matched_background_preset": {
+        "preset_id": "bg13_plus_kitchen_tiles_v2",
+        "arena_xml": "scenes/kitchen_bg_Tiles01_COL_VAR2_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "brick-col",
+        "table_texture_file": "scenes/ph/Tiles01_COL_VAR2_6K.png",
+        "table_rgb": [
+          0.35,
+          0.40,
+          0.43
+        ],
+        "lighting": {
+          "name": "tiles_v2_high_key",
+          "diffuse_scale": 1.20,
+          "ambient_scale": 1.30,
+          "specular_scale": 0.92,
+          "diffuse_tint": [
+            0.90,
+            0.96,
+            1.0
+          ],
+          "ambient_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "specular_tint": [
+            0.96,
+            0.99,
+            1.0
+          ],
+          "position_offset_m": [
+            0.08,
+            0.30,
+            0.05
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 2,
+      "environment_id": "env14_bg14_plus_kitchen_wood_color",
+      "source_preview_case": "30background_matched_physics_visual_14",
+      "background_preset_id": "bg14_plus_kitchen_wood_color",
+      "object_variant": {
+        "object_id": 2,
+        "name": "official_hope_chocolate_pudding",
+        "display_name": "Chocolate Pudding Box",
+        "bddl_type": "chocolate_pudding",
+        "asset_xml": "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.01371,
+          0.02316,
+          0.0401
+        ],
+        "native_collision_pos_local_m": [
+          -0.0005,
+          0.0,
+          0.00063
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 14,
+      "matched_background_preset": {
+        "preset_id": "bg14_plus_kitchen_wood_color",
+        "arena_xml": "scenes/kitchen_bg_WoodFine001_COL_6K.xml",
+        "floor_style": "woodfine01-a",
+        "wall_style": "cliffde-col",
+        "table_texture_file": "scenes/ph/WoodFine001_COL_6K.png",
+        "table_rgb": [
+          0.31,
+          0.19,
+          0.12
+        ],
+        "lighting": {
+          "name": "wood_color_side",
+          "diffuse_scale": 0.90,
+          "ambient_scale": 0.76,
+          "specular_scale": 0.68,
+          "diffuse_tint": [
+            1.0,
+            0.82,
+            0.68
+          ],
+          "ambient_tint": [
+            1.0,
+            0.88,
+            0.76
+          ],
+          "specular_tint": [
+            1.0,
+            0.90,
+            0.80
+          ],
+          "position_offset_m": [
+            0.36,
+            -0.08,
+            -0.02
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 0,
+      "environment_id": "env15_bg15_plus_kitchen_classic_wood_alternate",
+      "source_preview_case": "30background_matched_physics_visual_15",
+      "background_preset_id": "bg15_plus_kitchen_classic_wood_alternate",
+      "object_variant": {
+        "object_id": 0,
+        "name": "official_hope_butter",
+        "display_name": "Butter Box",
+        "bddl_type": "butter",
+        "asset_xml": "stable_hope_objects/butter/butter.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.00871,
+          0.01977,
+          0.03809
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 15,
+      "matched_background_preset": {
+        "preset_id": "bg15_plus_kitchen_classic_wood_alternate",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style.xml",
+        "floor_style": "tile_grigia_caldera",
+        "wall_style": "gray-plaster",
+        "table_texture_file": "textures/Marble01_COL_3K.png",
+        "table_rgb": [
+          0.70,
+          0.68,
+          0.66
+        ],
+        "lighting": {
+          "name": "neutral_daylight_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 0.50,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 1,
+      "environment_id": "env16_bg16_plus_kitchen_brick_alternate",
+      "source_preview_case": "30background_matched_physics_visual_16",
+      "background_preset_id": "bg16_plus_kitchen_brick_alternate",
+      "object_variant": {
+        "object_id": 1,
+        "name": "official_hope_cream_cheese",
+        "display_name": "Cream Cheese Box",
+        "bddl_type": "cream_cheese",
+        "asset_xml": "stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.008936,
+          0.021336,
+          0.040608
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 16,
+      "matched_background_preset": {
+        "preset_id": "bg16_plus_kitchen_brick_alternate",
+        "arena_xml": "scenes/kitchen_bg_Bricks02_COL_VAR1_6K.xml",
+        "floor_style": "brick-col",
+        "wall_style": "cream",
+        "table_texture_file": "textures/Tiles01_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.54,
+          0.49,
+          0.43
+        ],
+        "lighting": {
+          "name": "bright_cool_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 2,
+      "environment_id": "env17_bg17_plus_kitchen_cliff_alternate",
+      "source_preview_case": "30background_matched_physics_visual_17",
+      "background_preset_id": "bg17_plus_kitchen_cliff_alternate",
+      "object_variant": {
+        "object_id": 2,
+        "name": "official_hope_chocolate_pudding",
+        "display_name": "Chocolate Pudding Box",
+        "bddl_type": "chocolate_pudding",
+        "asset_xml": "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.01371,
+          0.02316,
+          0.0401
+        ],
+        "native_collision_pos_local_m": [
+          -0.0005,
+          0.0,
+          0.00063
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 17,
+      "matched_background_preset": {
+        "preset_id": "bg17_plus_kitchen_cliff_alternate",
+        "arena_xml": "scenes/kitchen_bg_CliffDesert006_COL_VAR1_HIRES.xml",
+        "floor_style": "cliffde-col",
+        "wall_style": "yellow-linen",
+        "table_texture_file": "textures/WoodFine001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.50,
+          0.33,
+          0.20
+        ],
+        "lighting": {
+          "name": "soft_warm_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 0,
+      "environment_id": "env18_bg18_plus_kitchen_marble_alternate",
+      "source_preview_case": "30background_matched_physics_visual_18",
+      "background_preset_id": "bg18_plus_kitchen_marble_alternate",
+      "object_variant": {
+        "object_id": 0,
+        "name": "official_hope_butter",
+        "display_name": "Butter Box",
+        "bddl_type": "butter",
+        "asset_xml": "stable_hope_objects/butter/butter.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.00871,
+          0.01977,
+          0.03809
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 18,
+      "matched_background_preset": {
+        "preset_id": "bg18_plus_kitchen_marble_alternate",
+        "arena_xml": "scenes/kitchen_bg_Marble01_COL_3K.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "capriccio",
+        "table_texture_file": "textures/CardboardPlain001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.61,
+          0.49,
+          0.35
+        ],
+        "lighting": {
+          "name": "high_contrast_side_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 0.50,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 1,
+      "environment_id": "env19_bg19_plus_kitchen_tiles_alternate",
+      "source_preview_case": "30background_matched_physics_visual_19",
+      "background_preset_id": "bg19_plus_kitchen_tiles_alternate",
+      "object_variant": {
+        "object_id": 1,
+        "name": "official_hope_cream_cheese",
+        "display_name": "Cream Cheese Box",
+        "bddl_type": "cream_cheese",
+        "asset_xml": "stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.008936,
+          0.021336,
+          0.040608
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 19,
+      "matched_background_preset": {
+        "preset_id": "bg19_plus_kitchen_tiles_alternate",
+        "arena_xml": "scenes/kitchen_bg_Tiles01_COL_VAR1_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "brick-col",
+        "table_texture_file": "textures/FabricDenim003_COL_VAR1_HIRES.png",
+        "table_rgb": [
+          0.18,
+          0.29,
+          0.39
+        ],
+        "lighting": {
+          "name": "dim_cool_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 2,
+      "environment_id": "env20_bg20_plus_kitchen_wood_alternate",
+      "source_preview_case": "30background_matched_physics_visual_20",
+      "background_preset_id": "bg20_plus_kitchen_wood_alternate",
+      "object_variant": {
+        "object_id": 2,
+        "name": "official_hope_chocolate_pudding",
+        "display_name": "Chocolate Pudding Box",
+        "bddl_type": "chocolate_pudding",
+        "asset_xml": "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.01371,
+          0.02316,
+          0.0401
+        ],
+        "native_collision_pos_local_m": [
+          -0.0005,
+          0.0,
+          0.00063
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 20,
+      "matched_background_preset": {
+        "preset_id": "bg20_plus_kitchen_wood_alternate",
+        "arena_xml": "scenes/kitchen_bg_WoodFine001_ALBEDO_6K.xml",
+        "floor_style": "woodfine01-a",
+        "wall_style": "cliffde-col",
+        "table_texture_file": "textures/Marble01_COL_3K.png",
+        "table_rgb": [
+          0.70,
+          0.68,
+          0.66
+        ],
+        "lighting": {
+          "name": "bright_diffuse_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 0,
+      "environment_id": "env21_bg21_plus_kitchen_brick_cardboard_alternate",
+      "source_preview_case": "30background_matched_physics_visual_21",
+      "background_preset_id": "bg21_plus_kitchen_brick_cardboard_alternate",
+      "object_variant": {
+        "object_id": 0,
+        "name": "official_hope_butter",
+        "display_name": "Butter Box",
+        "bddl_type": "butter",
+        "asset_xml": "stable_hope_objects/butter/butter.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.00871,
+          0.01977,
+          0.03809
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 21,
+      "matched_background_preset": {
+        "preset_id": "bg21_plus_kitchen_brick_cardboard_alternate",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_bg_brick.xml",
+        "floor_style": "CardboardPlain001_ALBEDO_6K",
+        "wall_style": "marble01-col",
+        "table_texture_file": "textures/Tiles01_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.54,
+          0.49,
+          0.43
+        ],
+        "lighting": {
+          "name": "warm_side_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 0.50,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 1,
+      "environment_id": "env22_bg22_plus_kitchen_shadow_denim_alternate",
+      "source_preview_case": "30background_matched_physics_visual_22",
+      "background_preset_id": "bg22_plus_kitchen_shadow_denim_alternate",
+      "object_variant": {
+        "object_id": 1,
+        "name": "official_hope_cream_cheese",
+        "display_name": "Cream Cheese Box",
+        "bddl_type": "cream_cheese",
+        "asset_xml": "stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.008936,
+          0.021336,
+          0.040608
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 22,
+      "matched_background_preset": {
+        "preset_id": "bg22_plus_kitchen_shadow_denim_alternate",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_light_shadow.xml",
+        "floor_style": "FabricDenim003_COL_VAR1_HIRES",
+        "wall_style": "woodfine01-a",
+        "table_texture_file": "textures/WoodFine001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.50,
+          0.33,
+          0.20
+        ],
+        "lighting": {
+          "name": "overcast_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 2,
+      "environment_id": "env23_bg23_plus_kitchen_table_marble_alternate",
+      "source_preview_case": "30background_matched_physics_visual_23",
+      "background_preset_id": "bg23_plus_kitchen_table_marble_alternate",
+      "object_variant": {
+        "object_id": 2,
+        "name": "official_hope_chocolate_pudding",
+        "display_name": "Chocolate Pudding Box",
+        "bddl_type": "chocolate_pudding",
+        "asset_xml": "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.01371,
+          0.02316,
+          0.0401
+        ],
+        "native_collision_pos_local_m": [
+          -0.0005,
+          0.0,
+          0.00063
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 23,
+      "matched_background_preset": {
+        "preset_id": "bg23_plus_kitchen_table_marble_alternate",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_table_marble.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "brick-col",
+        "table_texture_file": "textures/CardboardPlain001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.61,
+          0.49,
+          0.35
+        ],
+        "lighting": {
+          "name": "low_warm_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 0,
+      "environment_id": "env24_bg24_plus_kitchen_brick_v2_alternate",
+      "source_preview_case": "30background_matched_physics_visual_24",
+      "background_preset_id": "bg24_plus_kitchen_brick_v2_alternate",
+      "object_variant": {
+        "object_id": 0,
+        "name": "official_hope_butter",
+        "display_name": "Butter Box",
+        "bddl_type": "butter",
+        "asset_xml": "stable_hope_objects/butter/butter.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.00871,
+          0.01977,
+          0.03809
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 24,
+      "matched_background_preset": {
+        "preset_id": "bg24_plus_kitchen_brick_v2_alternate",
+        "arena_xml": "scenes/kitchen_bg_Bricks02_COL_VAR2_6K.xml",
+        "floor_style": "brick-col",
+        "wall_style": "cream",
+        "table_texture_file": "textures/FabricDenim003_COL_VAR1_HIRES.png",
+        "table_rgb": [
+          0.18,
+          0.29,
+          0.39
+        ],
+        "lighting": {
+          "name": "brick_v2_neutral_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 0.50,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 1,
+      "environment_id": "env25_bg25_plus_kitchen_cliff_v2_alternate",
+      "source_preview_case": "30background_matched_physics_visual_25",
+      "background_preset_id": "bg25_plus_kitchen_cliff_v2_alternate",
+      "object_variant": {
+        "object_id": 1,
+        "name": "official_hope_cream_cheese",
+        "display_name": "Cream Cheese Box",
+        "bddl_type": "cream_cheese",
+        "asset_xml": "stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.008936,
+          0.021336,
+          0.040608
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 25,
+      "matched_background_preset": {
+        "preset_id": "bg25_plus_kitchen_cliff_v2_alternate",
+        "arena_xml": "scenes/kitchen_bg_CliffDesert006_COL_VAR2_HIRES.xml",
+        "floor_style": "cliffde-col",
+        "wall_style": "yellow-linen",
+        "table_texture_file": "textures/Marble01_COL_3K.png",
+        "table_rgb": [
+          0.70,
+          0.68,
+          0.66
+        ],
+        "lighting": {
+          "name": "cliff_v2_warm_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 2,
+      "environment_id": "env26_bg26_plus_kitchen_cobblestone_v1_alternate",
+      "source_preview_case": "30background_matched_physics_visual_26",
+      "background_preset_id": "bg26_plus_kitchen_cobblestone_v1_alternate",
+      "object_variant": {
+        "object_id": 2,
+        "name": "official_hope_chocolate_pudding",
+        "display_name": "Chocolate Pudding Box",
+        "bddl_type": "chocolate_pudding",
+        "asset_xml": "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.01371,
+          0.02316,
+          0.0401
+        ],
+        "native_collision_pos_local_m": [
+          -0.0005,
+          0.0,
+          0.00063
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 26,
+      "matched_background_preset": {
+        "preset_id": "bg26_plus_kitchen_cobblestone_v1_alternate",
+        "arena_xml": "scenes/kitchen_bg_Cobblestone01_COL_VAR1_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "gray-plaster",
+        "table_texture_file": "textures/Tiles01_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.54,
+          0.49,
+          0.43
+        ],
+        "lighting": {
+          "name": "cobble_v1_cool_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 0,
+      "environment_id": "env27_bg27_plus_kitchen_cobblestone_v2_alternate",
+      "source_preview_case": "30background_matched_physics_visual_27",
+      "background_preset_id": "bg27_plus_kitchen_cobblestone_v2_alternate",
+      "object_variant": {
+        "object_id": 0,
+        "name": "official_hope_butter",
+        "display_name": "Butter Box",
+        "bddl_type": "butter",
+        "asset_xml": "stable_hope_objects/butter/butter.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.00871,
+          0.01977,
+          0.03809
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 27,
+      "matched_background_preset": {
+        "preset_id": "bg27_plus_kitchen_cobblestone_v2_alternate",
+        "arena_xml": "scenes/kitchen_bg_Cobblestone01_COL_VAR2_6K.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "cream",
+        "table_texture_file": "textures/WoodFine001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.50,
+          0.33,
+          0.20
+        ],
+        "lighting": {
+          "name": "cobble_v2_soft_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 0.50,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 1,
+      "environment_id": "env28_bg28_plus_kitchen_tiles_v2_alternate",
+      "source_preview_case": "30background_matched_physics_visual_28",
+      "background_preset_id": "bg28_plus_kitchen_tiles_v2_alternate",
+      "object_variant": {
+        "object_id": 1,
+        "name": "official_hope_cream_cheese",
+        "display_name": "Cream Cheese Box",
+        "bddl_type": "cream_cheese",
+        "asset_xml": "stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.008936,
+          0.021336,
+          0.040608
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 28,
+      "matched_background_preset": {
+        "preset_id": "bg28_plus_kitchen_tiles_v2_alternate",
+        "arena_xml": "scenes/kitchen_bg_Tiles01_COL_VAR2_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "brick-col",
+        "table_texture_file": "textures/CardboardPlain001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.61,
+          0.49,
+          0.35
+        ],
+        "lighting": {
+          "name": "tiles_v2_high_key_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    },
+    {
+      "environment_index": 2,
+      "environment_id": "env29_bg29_plus_kitchen_wood_color_alternate",
+      "source_preview_case": "30background_matched_physics_visual_29",
+      "background_preset_id": "bg29_plus_kitchen_wood_color_alternate",
+      "object_variant": {
+        "object_id": 2,
+        "name": "official_hope_chocolate_pudding",
+        "display_name": "Chocolate Pudding Box",
+        "bddl_type": "chocolate_pudding",
+        "asset_xml": "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.01371,
+          0.02316,
+          0.0401
+        ],
+        "native_collision_pos_local_m": [
+          -0.0005,
+          0.0,
+          0.00063
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      },
+      "background_index": 29,
+      "matched_background_preset": {
+        "preset_id": "bg29_plus_kitchen_wood_color_alternate",
+        "arena_xml": "scenes/kitchen_bg_WoodFine001_COL_6K.xml",
+        "floor_style": "woodfine01-a",
+        "wall_style": "cliffde-col",
+        "table_texture_file": "textures/FabricDenim003_COL_VAR1_HIRES.png",
+        "table_rgb": [
+          0.18,
+          0.29,
+          0.39
+        ],
+        "lighting": {
+          "name": "wood_color_side_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      "visual_only_changes": true,
+      "canonical_event80_physics": true
+    }
+  ],
+  "background_randomization": {
+    "mode": "libero_plus_official_rich_scene_col_albedo_only",
+    "minimum_object_table_rgb_distance": 0.25,
+    "presets": [
+      {
+        "preset_id": "bg00_plus_kitchen_classic_wood",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style.xml",
+        "floor_style": "tile_grigia_caldera",
+        "wall_style": "gray-plaster",
+        "table_texture_file": "textures/martin_novak_wood_table.png",
+        "table_rgb": [
+          0.63,
+          0.49,
+          0.35
+        ],
+        "lighting": {
+          "name": "neutral_daylight",
+          "diffuse_scale": 1,
+          "ambient_scale": 1,
+          "specular_scale": 1,
+          "diffuse_tint": [
+            1,
+            1,
+            1
+          ],
+          "ambient_tint": [
+            1,
+            1,
+            1
+          ],
+          "specular_tint": [
+            1,
+            1,
+            1
+          ],
+          "position_offset_m": [
+            0,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "preset_id": "bg01_plus_kitchen_brick",
+        "arena_xml": "scenes/kitchen_bg_Bricks02_COL_VAR1_6K.xml",
+        "floor_style": "brick-col",
+        "wall_style": "cream",
+        "table_texture_file": "textures/Bricks02_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.48,
+          0.31,
+          0.24
+        ],
+        "lighting": {
+          "name": "bright_cool",
+          "diffuse_scale": 1.18,
+          "ambient_scale": 1.35,
+          "specular_scale": 0.9,
+          "diffuse_tint": [
+            0.92,
+            0.97,
+            1
+          ],
+          "ambient_tint": [
+            0.9,
+            0.96,
+            1
+          ],
+          "specular_tint": [
+            0.95,
+            0.98,
+            1
+          ],
+          "position_offset_m": [
+            0.2,
+            -0.1,
+            0.05
+          ]
+        }
+      },
+      {
+        "preset_id": "bg02_plus_kitchen_cliff",
+        "arena_xml": "scenes/kitchen_bg_CliffDesert006_COL_VAR1_HIRES.xml",
+        "floor_style": "cliffde-col",
+        "wall_style": "yellow-linen",
+        "table_texture_file": "textures/CliffDesert006_COL_VAR1_HIRES.png",
+        "table_rgb": [
+          0.52,
+          0.39,
+          0.29
+        ],
+        "lighting": {
+          "name": "soft_warm",
+          "diffuse_scale": 0.82,
+          "ambient_scale": 1.45,
+          "specular_scale": 0.65,
+          "diffuse_tint": [
+            1,
+            0.9,
+            0.78
+          ],
+          "ambient_tint": [
+            1,
+            0.92,
+            0.82
+          ],
+          "specular_tint": [
+            1,
+            0.92,
+            0.85
+          ],
+          "position_offset_m": [
+            -0.15,
+            0.1,
+            0
+          ]
+        }
+      },
+      {
+        "preset_id": "bg03_plus_kitchen_marble",
+        "arena_xml": "scenes/kitchen_bg_Marble01_COL_3K.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "capriccio",
+        "table_texture_file": "textures/Marble01_COL_3K.png",
+        "table_rgb": [
+          0.72,
+          0.70,
+          0.68
+        ],
+        "lighting": {
+          "name": "high_contrast_side",
+          "diffuse_scale": 1.12,
+          "ambient_scale": 0.55,
+          "specular_scale": 1.15,
+          "diffuse_tint": [
+            0.96,
+            0.98,
+            1
+          ],
+          "ambient_tint": [
+            0.9,
+            0.94,
+            1
+          ],
+          "specular_tint": [
+            1,
+            1,
+            1
+          ],
+          "position_offset_m": [
+            0.4,
+            0.2,
+            0
+          ]
+        }
+      },
+      {
+        "preset_id": "bg04_plus_kitchen_tiles",
+        "arena_xml": "scenes/kitchen_bg_Tiles01_COL_VAR1_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "brick-col",
+        "table_texture_file": "textures/Tiles01_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.54,
+          0.49,
+          0.43
+        ],
+        "lighting": {
+          "name": "dim_cool",
+          "diffuse_scale": 0.58,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.05,
+          "diffuse_tint": [
+            0.78,
+            0.88,
+            1
+          ],
+          "ambient_tint": [
+            0.8,
+            0.88,
+            1
+          ],
+          "specular_tint": [
+            0.9,
+            0.95,
+            1
+          ],
+          "position_offset_m": [
+            -0.25,
+            -0.15,
+            -0.05
+          ]
+        }
+      },
+      {
+        "preset_id": "bg05_plus_kitchen_wood",
+        "arena_xml": "scenes/kitchen_bg_WoodFine001_ALBEDO_6K.xml",
+        "floor_style": "woodfine01-a",
+        "wall_style": "cliffde-col",
+        "table_texture_file": "textures/WoodFine001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.50,
+          0.33,
+          0.20
+        ],
+        "lighting": {
+          "name": "bright_diffuse",
+          "diffuse_scale": 1.22,
+          "ambient_scale": 1.6,
+          "specular_scale": 0.55,
+          "diffuse_tint": [
+            1,
+            0.98,
+            0.94
+          ],
+          "ambient_tint": [
+            1,
+            0.98,
+            0.94
+          ],
+          "specular_tint": [
+            1,
+            0.98,
+            0.95
+          ],
+          "position_offset_m": [
+            0,
+            0.25,
+            0.08
+          ]
+        }
+      },
+      {
+        "preset_id": "bg06_plus_kitchen_brick_cardboard",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_bg_brick.xml",
+        "floor_style": "CardboardPlain001_ALBEDO_6K",
+        "wall_style": "marble01-col",
+        "table_texture_file": "textures/CardboardPlain001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.61,
+          0.49,
+          0.35
+        ],
+        "lighting": {
+          "name": "warm_side",
+          "diffuse_scale": 0.94,
+          "ambient_scale": 0.9,
+          "specular_scale": 0.9,
+          "diffuse_tint": [
+            1,
+            0.84,
+            0.7
+          ],
+          "ambient_tint": [
+            1,
+            0.9,
+            0.8
+          ],
+          "specular_tint": [
+            1,
+            0.9,
+            0.82
+          ],
+          "position_offset_m": [
+            0.45,
+            0,
+            0
+          ]
+        }
+      },
+      {
+        "preset_id": "bg07_plus_kitchen_shadow_denim",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_light_shadow.xml",
+        "floor_style": "FabricDenim003_COL_VAR1_HIRES",
+        "wall_style": "woodfine01-a",
+        "table_texture_file": "textures/FabricDenim003_COL_VAR1_HIRES.png",
+        "table_rgb": [
+          0.18,
+          0.29,
+          0.39
+        ],
+        "lighting": {
+          "name": "overcast",
+          "diffuse_scale": 0.72,
+          "ambient_scale": 1.55,
+          "specular_scale": 0.45,
+          "diffuse_tint": [
+            0.9,
+            0.95,
+            1
+          ],
+          "ambient_tint": [
+            0.92,
+            0.96,
+            1
+          ],
+          "specular_tint": [
+            0.95,
+            0.98,
+            1
+          ],
+          "position_offset_m": [
+            -0.1,
+            0.3,
+            0.12
+          ]
+        }
+      },
+      {
+        "preset_id": "bg08_plus_kitchen_table_marble",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_table_marble.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "brick-col",
+        "table_texture_file": "textures/Marble01_COL_3K.png",
+        "table_rgb": [
+          0.70,
+          0.68,
+          0.66
+        ],
+        "lighting": {
+          "name": "low_warm",
+          "diffuse_scale": 0.66,
+          "ambient_scale": 0.82,
+          "specular_scale": 0.8,
+          "diffuse_tint": [
+            1,
+            0.76,
+            0.58
+          ],
+          "ambient_tint": [
+            1,
+            0.84,
+            0.68
+          ],
+          "specular_tint": [
+            1,
+            0.86,
+            0.72
+          ],
+          "position_offset_m": [
+            -0.35,
+            0.15,
+            -0.1
+          ]
+        }
+      },
+      {
+        "preset_id": "bg09_plus_kitchen_brick_v2",
+        "arena_xml": "scenes/kitchen_bg_Bricks02_COL_VAR2_6K.xml",
+        "floor_style": "brick-col",
+        "wall_style": "cream",
+        "table_texture_file": "scenes/ph/Bricks02_COL_VAR2_6K.png",
+        "table_rgb": [
+          0.39,
+          0.25,
+          0.20
+        ],
+        "lighting": {
+          "name": "brick_v2_neutral",
+          "diffuse_scale": 0.98,
+          "ambient_scale": 1.08,
+          "specular_scale": 0.72,
+          "diffuse_tint": [
+            1.0,
+            0.93,
+            0.86
+          ],
+          "ambient_tint": [
+            1.0,
+            0.95,
+            0.90
+          ],
+          "specular_tint": [
+            1.0,
+            0.96,
+            0.92
+          ],
+          "position_offset_m": [
+            0.15,
+            -0.2,
+            0.04
+          ]
+        }
+      },
+      {
+        "preset_id": "bg10_plus_kitchen_cliff_v2",
+        "arena_xml": "scenes/kitchen_bg_CliffDesert006_COL_VAR2_HIRES.xml",
+        "floor_style": "cliffde-col",
+        "wall_style": "yellow-linen",
+        "table_texture_file": "scenes/ph/CliffDesert006_COL_VAR2_HIRES.png",
+        "table_rgb": [
+          0.43,
+          0.31,
+          0.23
+        ],
+        "lighting": {
+          "name": "cliff_v2_warm",
+          "diffuse_scale": 0.78,
+          "ambient_scale": 1.28,
+          "specular_scale": 0.55,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.81
+          ],
+          "specular_tint": [
+            1.0,
+            0.90,
+            0.80
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.12,
+            0.02
+          ]
+        }
+      },
+      {
+        "preset_id": "bg11_plus_kitchen_cobblestone_v1",
+        "arena_xml": "scenes/kitchen_bg_Cobblestone01_COL_VAR1_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "gray-plaster",
+        "table_texture_file": "scenes/ph/Cobblestone01_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.42,
+          0.43,
+          0.40
+        ],
+        "lighting": {
+          "name": "cobble_v1_cool",
+          "diffuse_scale": 1.06,
+          "ambient_scale": 0.92,
+          "specular_scale": 0.82,
+          "diffuse_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "ambient_tint": [
+            0.90,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.94,
+            0.98,
+            1.0
+          ],
+          "position_offset_m": [
+            0.28,
+            0.05,
+            0.08
+          ]
+        }
+      },
+      {
+        "preset_id": "bg12_plus_kitchen_cobblestone_v2",
+        "arena_xml": "scenes/kitchen_bg_Cobblestone01_COL_VAR2_6K.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "cream",
+        "table_texture_file": "scenes/ph/Cobblestone01_COL_VAR2_6K.png",
+        "table_rgb": [
+          0.55,
+          0.52,
+          0.46
+        ],
+        "lighting": {
+          "name": "cobble_v2_soft",
+          "diffuse_scale": 0.72,
+          "ambient_scale": 1.42,
+          "specular_scale": 0.48,
+          "diffuse_tint": [
+            1.0,
+            0.96,
+            0.88
+          ],
+          "ambient_tint": [
+            1.0,
+            0.97,
+            0.91
+          ],
+          "specular_tint": [
+            1.0,
+            0.97,
+            0.92
+          ],
+          "position_offset_m": [
+            -0.18,
+            -0.18,
+            0.10
+          ]
+        }
+      },
+      {
+        "preset_id": "bg13_plus_kitchen_tiles_v2",
+        "arena_xml": "scenes/kitchen_bg_Tiles01_COL_VAR2_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "brick-col",
+        "table_texture_file": "scenes/ph/Tiles01_COL_VAR2_6K.png",
+        "table_rgb": [
+          0.35,
+          0.40,
+          0.43
+        ],
+        "lighting": {
+          "name": "tiles_v2_high_key",
+          "diffuse_scale": 1.20,
+          "ambient_scale": 1.30,
+          "specular_scale": 0.92,
+          "diffuse_tint": [
+            0.90,
+            0.96,
+            1.0
+          ],
+          "ambient_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "specular_tint": [
+            0.96,
+            0.99,
+            1.0
+          ],
+          "position_offset_m": [
+            0.08,
+            0.30,
+            0.05
+          ]
+        }
+      },
+      {
+        "preset_id": "bg14_plus_kitchen_wood_color",
+        "arena_xml": "scenes/kitchen_bg_WoodFine001_COL_6K.xml",
+        "floor_style": "woodfine01-a",
+        "wall_style": "cliffde-col",
+        "table_texture_file": "scenes/ph/WoodFine001_COL_6K.png",
+        "table_rgb": [
+          0.31,
+          0.19,
+          0.12
+        ],
+        "lighting": {
+          "name": "wood_color_side",
+          "diffuse_scale": 0.90,
+          "ambient_scale": 0.76,
+          "specular_scale": 0.68,
+          "diffuse_tint": [
+            1.0,
+            0.82,
+            0.68
+          ],
+          "ambient_tint": [
+            1.0,
+            0.88,
+            0.76
+          ],
+          "specular_tint": [
+            1.0,
+            0.90,
+            0.80
+          ],
+          "position_offset_m": [
+            0.36,
+            -0.08,
+            -0.02
+          ]
+        }
+      },
+      {
+        "preset_id": "bg15_plus_kitchen_classic_wood_alternate",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style.xml",
+        "floor_style": "tile_grigia_caldera",
+        "wall_style": "gray-plaster",
+        "table_texture_file": "textures/Marble01_COL_3K.png",
+        "table_rgb": [
+          0.70,
+          0.68,
+          0.66
+        ],
+        "lighting": {
+          "name": "neutral_daylight_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 0.50,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      {
+        "preset_id": "bg16_plus_kitchen_brick_alternate",
+        "arena_xml": "scenes/kitchen_bg_Bricks02_COL_VAR1_6K.xml",
+        "floor_style": "brick-col",
+        "wall_style": "cream",
+        "table_texture_file": "textures/Tiles01_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.54,
+          0.49,
+          0.43
+        ],
+        "lighting": {
+          "name": "bright_cool_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      {
+        "preset_id": "bg17_plus_kitchen_cliff_alternate",
+        "arena_xml": "scenes/kitchen_bg_CliffDesert006_COL_VAR1_HIRES.xml",
+        "floor_style": "cliffde-col",
+        "wall_style": "yellow-linen",
+        "table_texture_file": "textures/WoodFine001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.50,
+          0.33,
+          0.20
+        ],
+        "lighting": {
+          "name": "soft_warm_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      {
+        "preset_id": "bg18_plus_kitchen_marble_alternate",
+        "arena_xml": "scenes/kitchen_bg_Marble01_COL_3K.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "capriccio",
+        "table_texture_file": "textures/CardboardPlain001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.61,
+          0.49,
+          0.35
+        ],
+        "lighting": {
+          "name": "high_contrast_side_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 0.50,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      {
+        "preset_id": "bg19_plus_kitchen_tiles_alternate",
+        "arena_xml": "scenes/kitchen_bg_Tiles01_COL_VAR1_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "brick-col",
+        "table_texture_file": "textures/FabricDenim003_COL_VAR1_HIRES.png",
+        "table_rgb": [
+          0.18,
+          0.29,
+          0.39
+        ],
+        "lighting": {
+          "name": "dim_cool_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      {
+        "preset_id": "bg20_plus_kitchen_wood_alternate",
+        "arena_xml": "scenes/kitchen_bg_WoodFine001_ALBEDO_6K.xml",
+        "floor_style": "woodfine01-a",
+        "wall_style": "cliffde-col",
+        "table_texture_file": "textures/Marble01_COL_3K.png",
+        "table_rgb": [
+          0.70,
+          0.68,
+          0.66
+        ],
+        "lighting": {
+          "name": "bright_diffuse_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      {
+        "preset_id": "bg21_plus_kitchen_brick_cardboard_alternate",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_bg_brick.xml",
+        "floor_style": "CardboardPlain001_ALBEDO_6K",
+        "wall_style": "marble01-col",
+        "table_texture_file": "textures/Tiles01_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.54,
+          0.49,
+          0.43
+        ],
+        "lighting": {
+          "name": "warm_side_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 0.50,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      {
+        "preset_id": "bg22_plus_kitchen_shadow_denim_alternate",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_light_shadow.xml",
+        "floor_style": "FabricDenim003_COL_VAR1_HIRES",
+        "wall_style": "woodfine01-a",
+        "table_texture_file": "textures/WoodFine001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.50,
+          0.33,
+          0.20
+        ],
+        "lighting": {
+          "name": "overcast_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      {
+        "preset_id": "bg23_plus_kitchen_table_marble_alternate",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_table_marble.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "brick-col",
+        "table_texture_file": "textures/CardboardPlain001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.61,
+          0.49,
+          0.35
+        ],
+        "lighting": {
+          "name": "low_warm_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      {
+        "preset_id": "bg24_plus_kitchen_brick_v2_alternate",
+        "arena_xml": "scenes/kitchen_bg_Bricks02_COL_VAR2_6K.xml",
+        "floor_style": "brick-col",
+        "wall_style": "cream",
+        "table_texture_file": "textures/FabricDenim003_COL_VAR1_HIRES.png",
+        "table_rgb": [
+          0.18,
+          0.29,
+          0.39
+        ],
+        "lighting": {
+          "name": "brick_v2_neutral_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 0.50,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      {
+        "preset_id": "bg25_plus_kitchen_cliff_v2_alternate",
+        "arena_xml": "scenes/kitchen_bg_CliffDesert006_COL_VAR2_HIRES.xml",
+        "floor_style": "cliffde-col",
+        "wall_style": "yellow-linen",
+        "table_texture_file": "textures/Marble01_COL_3K.png",
+        "table_rgb": [
+          0.70,
+          0.68,
+          0.66
+        ],
+        "lighting": {
+          "name": "cliff_v2_warm_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      {
+        "preset_id": "bg26_plus_kitchen_cobblestone_v1_alternate",
+        "arena_xml": "scenes/kitchen_bg_Cobblestone01_COL_VAR1_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "gray-plaster",
+        "table_texture_file": "textures/Tiles01_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.54,
+          0.49,
+          0.43
+        ],
+        "lighting": {
+          "name": "cobble_v1_cool_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      {
+        "preset_id": "bg27_plus_kitchen_cobblestone_v2_alternate",
+        "arena_xml": "scenes/kitchen_bg_Cobblestone01_COL_VAR2_6K.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "cream",
+        "table_texture_file": "textures/WoodFine001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.50,
+          0.33,
+          0.20
+        ],
+        "lighting": {
+          "name": "cobble_v2_soft_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 0.50,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      },
+      {
+        "preset_id": "bg28_plus_kitchen_tiles_v2_alternate",
+        "arena_xml": "scenes/kitchen_bg_Tiles01_COL_VAR2_6K.xml",
+        "floor_style": "tile",
+        "wall_style": "brick-col",
+        "table_texture_file": "textures/CardboardPlain001_ALBEDO_6K.png",
+        "table_rgb": [
+          0.61,
+          0.49,
+          0.35
+        ],
+        "lighting": {
+          "name": "tiles_v2_high_key_alternate",
+          "diffuse_scale": 1.16,
+          "ambient_scale": 0.72,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            0.84,
+            0.93,
+            1.0
+          ],
+          "ambient_tint": [
+            0.88,
+            0.95,
+            1.0
+          ],
+          "specular_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "position_offset_m": [
+            -0.25,
+            0.25,
+            -0.04
+          ]
+        }
+      },
+      {
+        "preset_id": "bg29_plus_kitchen_wood_color_alternate",
+        "arena_xml": "scenes/kitchen_bg_WoodFine001_COL_6K.xml",
+        "floor_style": "woodfine01-a",
+        "wall_style": "cliffde-col",
+        "table_texture_file": "textures/FabricDenim003_COL_VAR1_HIRES.png",
+        "table_rgb": [
+          0.18,
+          0.29,
+          0.39
+        ],
+        "lighting": {
+          "name": "wood_color_side_alternate",
+          "diffuse_scale": 0.74,
+          "ambient_scale": 1.38,
+          "specular_scale": 1.02,
+          "diffuse_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "ambient_tint": [
+            1.0,
+            0.91,
+            0.80
+          ],
+          "specular_tint": [
+            1.0,
+            0.92,
+            0.84
+          ],
+          "position_offset_m": [
+            0.30,
+            -0.2,
+            0.08
+          ]
+        }
+      }
+    ],
+    "lighting_control": "Per-environment runtime diffuse, ambient, specular, and light-position control"
+  },
+  "recording": {
+    "format": "LeRobot",
+    "video_codec": "h264",
+    "video_crf": 18,
+    "jpeg_quality": 98
+  },
+  "friction_values": [
+    0.02,
+    0.10,
+    0.18
+  ],
+  "expected_environment_count": 30,
+  "expected_friction_count": 3,
+  "expected_action_count": 10,
+  "expected_preview_episode_count": 270,
+  "expected_formal_episode_count": 900,
+  "expected_episode_count": 900,
+  "formal_episode_count": 900,
+  "physics_invariance": {
+    "reference": "libero_push_box_event_tap_segmented80_10action_hidden_lerobot_A500_offset160_stop",
+    "compiled_as_original_segmented80_cream_cheese": true,
+    "canonical_collision_body_preserved": true,
+    "canonical_mass_and_inertia_preserved": true,
+    "canonical_table_collision_geometry_preserved": true,
+    "only_visual_mesh_texture_lighting_changes": true,
+    "event_trigger_controller_preserved": true,
+    "contact_offset_m": -0.16,
+    "non_target_background_collision_disabled_or_outside_push_corridor": true
+  }
+}

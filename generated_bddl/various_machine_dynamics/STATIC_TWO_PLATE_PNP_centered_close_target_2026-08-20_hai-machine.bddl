@@ -1,0 +1,54 @@
+(define (problem LIBERO_Kitchen_Tabletop_Manipulation)
+  (:domain robosuite)
+  (:language pick up the cream cheese box from the white plate and place it on the blue plate)
+    (:regions
+      (source_plate_region
+          (:target kitchen_table)
+          (:ranges (
+              (-0.122 -0.002 -0.118 0.002)
+            )
+          )
+          (:yaw_rotation (
+              (0.0 0.0)
+            )
+          )
+      )
+      (target_plate_region
+          (:target kitchen_table)
+          (:ranges (
+              (0.038 0.038 0.042 0.042)
+            )
+          )
+          (:yaw_rotation (
+              (0.0 0.0)
+            )
+          )
+      )
+    )
+
+  (:fixtures
+    kitchen_table - kitchen_table
+    plate_1 plate_2 - fixed_plate
+  )
+
+  (:objects
+    cream_cheese_1 - cream_cheese
+  )
+
+  (:obj_of_interest
+    plate_1
+    plate_2
+    cream_cheese_1
+  )
+
+  (:init
+    (On plate_1 kitchen_table_source_plate_region)
+    (On plate_2 kitchen_table_target_plate_region)
+    (On cream_cheese_1 plate_1)
+  )
+
+  (:goal
+    (And (On cream_cheese_1 plate_2))
+  )
+
+)

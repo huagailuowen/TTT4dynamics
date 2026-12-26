@@ -1,0 +1,13 @@
+{
+  "experiment": "Twenty paired low/high-friction gravity-direction comparisons",
+  "template_config": "configs/libero_single_push_gravity_tilt_equivalent_friction_5pair_mu008_2026-11-06_hai-machine.json",
+  "shared_action_reference_root": "outputs/pushbox/gravity_tilt_equivalent_friction_5pair_mu008_2026-11-06_hai-machine",
+  "base_frictions": [0.02, 0.15],
+  "slope_to_friction_ratios": [-0.8, -0.4, 0.0, 0.4, 0.8],
+  "canonical_reference_mu": 0.08,
+  "recorded_rest_frames": 200,
+  "pair_count_expected": 20,
+  "push_episode_count_expected": 40,
+  "statistics_policy": "Compare both trajectories only over their common on-table time window. Report stopping-distance error only when both stop on the table. Never treat table-edge truncation as a stop.",
+  "formal_dataset_started": false
+}

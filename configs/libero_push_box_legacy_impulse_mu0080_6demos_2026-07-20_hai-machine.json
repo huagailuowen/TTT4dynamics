@@ -1,0 +1,83 @@
+{
+  "name": "libero_push_box_legacy_impulse_mu0080_6demos_2026-07-20_hai-machine",
+  "artifact_type": "video_demo_only_not_a_training_dataset",
+  "output": "outputs/pushbox/demos/libero_push_box_legacy_impulse_mu0080_6demos_2026-07-20_hai-machine",
+  "seed": 2026072080,
+  "scene": {
+    "friction_mu": 0.08,
+    "camera_resolution": 224,
+    "fps": 20,
+    "control_fps": 20,
+    "video_fps": 40,
+    "demo_playback_speed": 2.0,
+    "video_crf": 18,
+    "controller_scale": 4.0,
+    "contact_z_m": 0.915,
+    "target_visible": false,
+    "event_triggered_collision_override": false,
+    "physics_collision_policy": "natural_mujoco_contacts_only"
+  },
+  "planner": {
+    "safe_box_x_m": [-0.39, 0.32],
+    "safe_box_y_m": [-0.23, 0.23],
+    "eef_x_m": [-0.45, 0.34],
+    "eef_y_m": [-0.28, 0.28],
+    "approach_z_m": 1.04,
+    "approach_steps": 35,
+    "descend_steps": 35,
+    "lift_steps": 12,
+    "inter_segment_settle_steps": 22,
+    "initial_hold_steps": 8,
+    "final_hold_steps": 24
+  },
+  "impulse_recipe": {
+    "profile_rule": "0.5A on frame 1, then A until first contact/object motion, hold A for 3 more frames, then [0.5A, 0]",
+    "contact_offset_m": "0.145-0.160, scaled with A so the EEF reaches peak speed before impact",
+    "purpose": "Reproduce a clearly visible abrupt peak-speed impulse at the current demo controller scale.",
+    "physics_note": "Contact only schedules the end of the action pulse. MuJoCo collision remains enabled and no object state is modified. A three-frame low-speed backoff clears the EEF after braking to prevent passive re-contact."
+  },
+  "episodes": [
+    {
+      "name": "impulse_01_east_A040",
+      "description": "Abrupt strong impulse: east, A=0.40, 10 control steps.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 0.0, "profile": "contact_latched_impulse", "peak": 0.40, "steps": 10, "max_precontact_steps": 18, "hold_after_contact": 3, "approach_offset_m": 0.145, "expected_box_travel_m": 0.30}
+      ]
+    },
+    {
+      "name": "impulse_02_east_A045",
+      "description": "Abrupt stronger impulse: east, A=0.45, 10 control steps.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 0.0, "profile": "contact_latched_impulse", "peak": 0.45, "steps": 10, "max_precontact_steps": 18, "hold_after_contact": 3, "approach_offset_m": 0.150, "expected_box_travel_m": 0.36}
+      ]
+    },
+    {
+      "name": "impulse_03_east_A050",
+      "description": "Maximum selected impulse: east, A=0.50, 10 control steps.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 0.0, "profile": "contact_latched_impulse", "peak": 0.50, "steps": 10, "max_precontact_steps": 18, "hold_after_contact": 3, "approach_offset_m": 0.160, "expected_box_travel_m": 0.42}
+      ]
+    },
+    {
+      "name": "impulse_04_northeast_A050",
+      "description": "Maximum selected diagonal impulse: northeast, A=0.50, 10 control steps.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 35.0, "profile": "contact_latched_impulse", "peak": 0.50, "steps": 10, "max_precontact_steps": 18, "hold_after_contact": 3, "approach_offset_m": 0.160, "expected_box_travel_m": 0.40}
+      ]
+    },
+    {
+      "name": "impulse_05_southeast_A050",
+      "description": "Maximum selected diagonal impulse: southeast, A=0.50, contact-latched stop.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": -20.0, "profile": "contact_latched_impulse", "peak": 0.50, "steps": 10, "max_precontact_steps": 18, "hold_after_contact": 3, "approach_offset_m": 0.160, "expected_box_travel_m": 0.35}
+      ]
+    },
+    {
+      "name": "impulse_06_east_A050_hold4",
+      "description": "Maximum east impulse with four post-contact peak frames for a longer throw.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 0.0, "profile": "contact_latched_impulse", "peak": 0.50, "steps": 10, "max_precontact_steps": 18, "hold_after_contact": 4, "approach_offset_m": 0.160, "expected_box_travel_m": 0.44}
+      ]
+    }
+  ]
+}

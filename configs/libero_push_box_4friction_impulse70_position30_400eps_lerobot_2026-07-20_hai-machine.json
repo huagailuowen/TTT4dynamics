@@ -1,0 +1,96 @@
+{
+  "name": "libero_push_box_4friction_impulse70_position30_400eps_lerobot_2026-07-20_hai-machine",
+  "output": "data/pushbox/libero_push_box_4friction_impulse70_position30_400eps_lerobot_2026-07-20_hai-machine",
+  "repo_id": "libero_push_box_4friction_impulse70_position30_400eps_hai_machine",
+  "seed": 20260720400,
+  "episode_count": 400,
+  "episodes_per_friction": 100,
+  "frictions": [0.01, 0.03, 0.08, 0.13],
+  "camera_resolution": 224,
+  "probe_resolution": 32,
+  "fps": 20,
+  "video_crf": 18,
+  "target_visible": false,
+  "family_counts_per_friction": {
+    "impulse_weak": 10,
+    "impulse_short": 20,
+    "impulse_mid": 20,
+    "impulse_long": 20,
+    "position_short": 10,
+    "position_mid": 10,
+    "position_long": 10
+  },
+  "actual_displacement_buckets_m": {
+    "impulse_weak": [0.001, 0.10],
+    "impulse_short": [0.10, 0.28],
+    "impulse_mid": [0.28, 0.40],
+    "impulse_long": [0.40, 0.60],
+    "position_short": [0.05, 0.16],
+    "position_mid": [0.16, 0.28],
+    "position_long": [0.28, 0.42]
+  },
+  "impulse_samplers": {
+    "0.010": {
+      "impulse_weak": {"mode": "event_hold", "A": [0.050, 0.082], "hold": [3, 4]},
+      "impulse_short": {"mode": "event_hold", "A": [0.082, 0.105], "hold": [3, 4]},
+      "impulse_mid": {"mode": "event_hold", "A": [0.105, 0.128], "hold": [3, 4]},
+      "impulse_long": {"mode": "event_hold", "A": [0.128, 0.152], "hold": [3, 4]}
+    },
+    "0.030": {
+      "impulse_weak": {"mode": "event_hold", "A": [0.055, 0.100], "hold": [3, 4]},
+      "impulse_short": {"mode": "event_hold", "A": [0.100, 0.145], "hold": [3, 4]},
+      "impulse_mid": {"mode": "event_hold", "A": [0.145, 0.205], "hold": [3, 4]},
+      "impulse_long": {"mode": "event_hold", "A": [0.205, 0.265], "hold": [3, 4]}
+    },
+    "0.080": {
+      "impulse_weak": {"mode": "event_hold", "A": [0.060, 0.115], "hold": [3, 4]},
+      "impulse_short": {"mode": "fixed_fast", "A": [0.155, 0.235], "hold": [0]},
+      "impulse_mid": {"mode": "fixed_fast", "A": [0.235, 0.335], "hold": [0]},
+      "impulse_long": {"mode": "fixed_fast", "A": [0.335, 0.420], "hold": [0]}
+    },
+    "0.130": {
+      "impulse_weak": {"mode": "event_hold", "A": [0.065, 0.125], "hold": [3, 4]},
+      "impulse_short": {"mode": "fixed_fast", "A": [0.190, 0.285], "hold": [0]},
+      "impulse_mid": {"mode": "fixed_fast", "A": [0.285, 0.395], "hold": [0]},
+      "impulse_long": {"mode": "fixed_fast", "A": [0.395, 0.510], "hold": [0]}
+    }
+  },
+  "position_samplers": {
+    "position_short": {"distance_m": [0.12, 0.20], "push_steps": [32, 46], "max_action": [0.08, 0.16]},
+    "position_mid": {"distance_m": [0.22, 0.33], "push_steps": [40, 58], "max_action": [0.12, 0.22]},
+    "position_long": {"distance_m": [0.34, 0.46], "push_steps": [50, 70], "max_action": [0.18, 0.30]}
+  },
+  "controller": {
+    "source": "formal 6-friction phase-synchronized controller",
+    "push_controller_scale": 10.0,
+    "max_push_controller_scale": 20.0,
+    "scale_ramp_steps": 2,
+    "impulse_fixed_fast_steps": 10,
+    "impulse_event_hold_steps": 18,
+    "contact_offset_x_m": -0.115,
+    "collision_override": false,
+    "impulse_definition": "brief directional action followed by zero action and free box motion",
+    "position_definition": "continuous target tracking throughout the labeled push phase"
+  },
+  "sampling": {
+    "direction_bins": 16,
+    "jitter_x_m": [-0.025, 0.025],
+    "jitter_y_m": [-0.030, 0.030],
+    "box_x_bounds_m": [-0.43, 0.35],
+    "box_y_bounds_m": [-0.27, 0.27],
+    "max_abs_lateral_error_m": 0.05,
+    "probe_then_collect": true,
+    "accept_by_actual_rollout_not_by_A": true,
+    "retry_only_current_episode": true,
+    "resume_existing_dataset": true
+  },
+  "data": {
+    "format": "LeRobot",
+    "controller": "OSC_POSE",
+    "action_names": ["dx", "dy", "dz", "dax", "day", "daz", "gripper_open"],
+    "action_semantics": "relative OSC action; all push actions are recorded exactly as executed",
+    "camera_resolution": 224,
+    "fps": 20,
+    "video_crf": 18
+  }
+}

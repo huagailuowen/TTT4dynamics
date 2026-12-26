@@ -1,0 +1,32 @@
+<mujoco model="mass_uneven_narrow_gate">
+  <asset>
+    <material name="gate_frame" rgba="0.20 0.25 0.28 1" specular="0.25" shininess="0.40"/>
+    <material name="gate_edge" rgba="0.96 0.43 0.08 1"/>
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object" pos="0 0 0">
+        <!-- Inner edges at y=+/-0.045 create a 0.090 m clear opening. -->
+        <geom name="left_gate_collision" type="box" pos="0 0.125 0.040" size="0.050 0.080 0.040"
+              mass="25.0"
+              friction="0.80 0.01 0.0001" solref="0.006 1" solimp="0.995 0.995 0.001"
+              contype="1" conaffinity="1" group="0" material="gate_frame"/>
+        <geom name="right_gate_collision" type="box" pos="0 -0.125 0.040" size="0.050 0.080 0.040"
+              mass="25.0"
+              friction="0.80 0.01 0.0001" solref="0.006 1" solimp="0.995 0.995 0.001"
+              contype="1" conaffinity="1" group="0" material="gate_frame"/>
+        <geom name="left_gate_visual" type="box" pos="0 0.125 0.040" size="0.050 0.080 0.040"
+              mass="0" contype="0" conaffinity="0" group="1" material="gate_frame"/>
+        <geom name="right_gate_visual" type="box" pos="0 -0.125 0.040" size="0.050 0.080 0.040"
+              mass="0" contype="0" conaffinity="0" group="1" material="gate_frame"/>
+        <geom name="left_inner_edge" type="box" pos="0 0.046 0.041" size="0.052 0.002 0.041"
+              mass="0" contype="0" conaffinity="0" group="1" material="gate_edge"/>
+        <geom name="right_inner_edge" type="box" pos="0 -0.046 0.041" size="0.052 0.002 0.041"
+              mass="0" contype="0" conaffinity="0" group="1" material="gate_edge"/>
+      </body>
+      <site name="bottom_site" pos="0 0 0" size="0.003" rgba="0 0 0 0"/>
+      <site name="top_site" pos="0 0 0.082" size="0.003" rgba="0 0 0 0"/>
+      <site name="horizontal_radius_site" pos="0.050 0.205 0.040" size="0.003" rgba="0 0 0 0"/>
+    </body>
+  </worldbody>
+</mujoco>

@@ -1,0 +1,99 @@
+{
+  "dataset_type": "libero_mass_uneven_featured_rectangle_narrow_gate_long_play_absolute_eef",
+  "output": "/home/yininghong/chenyuan/TTT-physics/repos/TTT4dynamics/data/mass_uneven/demos/libero_mass_uneven_gate_long_play_6eps_absolute_eef_lerobot_2026-07-22_hai-machine",
+  "repo_id": "libero_mass_uneven_gate_long_play_6eps_absolute_eef_hai_machine",
+  "bddl_file": "/home/yininghong/chenyuan/TTT-physics/repos/TTT4dynamics/bddl/mass_uneven_gate_play_2026-07-22_hai-machine.bddl",
+  "camera_resolution": 224,
+  "fps": 20,
+  "video_crf": 18,
+  "jpeg_quality": 95,
+  "seed": 2026072201,
+  "table_friction_mu": 0.005,
+  "block_initial_xy_m": [-0.13, 0.0],
+  "gate_center_xy_m": [0.10, 0.0],
+  "gate_clear_width_m": 0.09,
+  "gate_total_mass_kg": 50.0,
+  "block_dimensions_m": [0.16, 0.08, 0.04],
+  "stick_dimensions_m": [0.04, 0.04, 0.162],
+  "pushing_shaft_cross_section_m": [0.025, 0.025],
+  "pregrip_settle_steps": 24,
+  "trajectory": {
+    "approach_z_m": 1.10,
+    "contact_eef_z_m": 1.06,
+    "approach_steps": 32,
+    "descend_steps": 24,
+    "retreat_steps": 14,
+    "lift_steps": 18,
+    "approach_gap_m": 0.022,
+    "retreat_distance_m": 0.055
+  },
+  "corner_ballast_kg": {
+    "red_circle_rear_right": 0.06,
+    "blue_doublebar_front_right": 0.12,
+    "yellow_cross_rear_left": 0.22,
+    "green_diamond_front_left": 0.40
+  },
+  "plans": [
+    {
+      "name": "centered_progressive_gate_attempt",
+      "initial_y_m": 0.0,
+      "initial_yaw_deg": 0.0,
+      "interactions": [
+        {"label": "center_push", "direction_deg": 0.0, "lateral_offset_m": 0.0, "push_distance_m": 0.36, "push_steps": 120, "observe_steps": 80}
+      ]
+    },
+    {
+      "name": "opposite_corner_probes_then_gate",
+      "initial_y_m": 0.0,
+      "initial_yaw_deg": 0.0,
+      "interactions": [
+        {"label": "red_side_probe", "direction_deg": 0.0, "lateral_offset_m": -0.028, "push_distance_m": 0.055, "push_steps": 36, "observe_steps": 36},
+        {"label": "green_side_probe", "direction_deg": 0.0, "lateral_offset_m": 0.028, "push_distance_m": 0.055, "push_steps": 36, "observe_steps": 36},
+        {"label": "center_gate_attempt", "direction_deg": 0.0, "lateral_offset_m": 0.0, "push_distance_m": 0.28, "push_steps": 100, "observe_steps": 70}
+      ]
+    },
+    {
+      "name": "heavy_light_response_play",
+      "initial_y_m": -0.008,
+      "initial_yaw_deg": -3.0,
+      "interactions": [
+        {"label": "light_edge_forward", "direction_deg": 0.0, "lateral_offset_m": -0.032, "push_distance_m": 0.075, "push_steps": 44, "observe_steps": 42},
+        {"label": "heavy_edge_backward", "direction_deg": 180.0, "lateral_offset_m": -0.030, "push_distance_m": 0.045, "push_steps": 34, "observe_steps": 38},
+        {"label": "recenter_forward", "direction_deg": 0.0, "lateral_offset_m": 0.0, "push_distance_m": 0.30, "push_steps": 105, "observe_steps": 72}
+      ]
+    },
+    {
+      "name": "intentional_jam_and_side_recovery",
+      "initial_y_m": 0.010,
+      "initial_yaw_deg": 5.0,
+      "interactions": [
+        {"label": "offcenter_jam_attempt", "direction_deg": 0.0, "lateral_offset_m": 0.034, "push_distance_m": 0.15, "push_steps": 68, "observe_steps": 48},
+        {"label": "side_alignment_probe", "direction_deg": -90.0, "lateral_offset_m": 0.020, "push_distance_m": 0.050, "push_steps": 38, "observe_steps": 42},
+        {"label": "recovered_gate_attempt", "direction_deg": 0.0, "lateral_offset_m": 0.0, "push_distance_m": 0.23, "push_steps": 90, "observe_steps": 72}
+      ]
+    },
+    {
+      "name": "four_edge_perimeter_exploration",
+      "initial_y_m": -0.006,
+      "initial_yaw_deg": 2.0,
+      "interactions": [
+        {"label": "lower_corner_probe", "direction_deg": 0.0, "lateral_offset_m": -0.030, "push_distance_m": 0.045, "push_steps": 34, "observe_steps": 30},
+        {"label": "upper_corner_probe", "direction_deg": 0.0, "lateral_offset_m": 0.030, "push_distance_m": 0.045, "push_steps": 34, "observe_steps": 30},
+        {"label": "top_side_probe", "direction_deg": -90.0, "lateral_offset_m": 0.015, "push_distance_m": 0.040, "push_steps": 32, "observe_steps": 34},
+        {"label": "bottom_side_probe", "direction_deg": 90.0, "lateral_offset_m": -0.015, "push_distance_m": 0.040, "push_steps": 32, "observe_steps": 34},
+        {"label": "final_center_attempt", "direction_deg": 0.0, "lateral_offset_m": 0.0, "push_distance_m": 0.26, "push_steps": 96, "observe_steps": 72}
+      ]
+    },
+    {
+      "name": "diagonal_and_center_free_play",
+      "initial_y_m": 0.006,
+      "initial_yaw_deg": -2.0,
+      "interactions": [
+        {"label": "diagonal_red_probe", "direction_deg": 35.0, "lateral_offset_m": -0.018, "push_distance_m": 0.050, "push_steps": 36, "observe_steps": 34},
+        {"label": "diagonal_green_probe", "direction_deg": -35.0, "lateral_offset_m": 0.018, "push_distance_m": 0.050, "push_steps": 36, "observe_steps": 34},
+        {"label": "short_center_push", "direction_deg": 0.0, "lateral_offset_m": 0.0, "push_distance_m": 0.075, "push_steps": 48, "observe_steps": 40},
+        {"label": "long_center_gate_attempt", "direction_deg": 0.0, "lateral_offset_m": 0.0, "push_distance_m": 0.24, "push_steps": 92, "observe_steps": 76}
+      ]
+    }
+  ]
+}

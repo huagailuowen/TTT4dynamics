@@ -1,0 +1,39 @@
+(define (problem LIBERO_Tabletop_Manipulation)
+  (:domain robosuite)
+  (:language use a physically grasped square stick to explore pushing an uneven rectangular block through a narrow gate)
+    (:regions
+      (uneven_block_init_region
+          (:target main_table)
+          (:ranges ((-0.202 -0.002 -0.198 0.002)))
+          (:yaw_rotation ((0.0 0.0)))
+      )
+      (narrow_gate_region
+          (:target main_table)
+          (:ranges ((0.098 -0.002 0.102 0.002)))
+          (:yaw_rotation ((0.0 0.0)))
+      )
+      (square_stick_init_region
+          (:target main_table)
+          (:ranges ((-0.302 -0.142 -0.298 -0.138)))
+          (:yaw_rotation ((0.0 0.0)))
+      )
+      (dummy_goal_region
+          (:target main_table)
+          (:ranges ((0.250 -0.030 0.300 0.030)))
+          (:rgba (0.0 0.0 0.0 0.0))
+      )
+    )
+  (:fixtures main_table - table)
+  (:objects
+    featured_uneven_block_1 - featured_uneven_block
+    mass_uneven_gate_1 - mass_uneven_gate
+    square_pusher_stick_1 - square_pusher_stick
+  )
+  (:obj_of_interest featured_uneven_block_1 mass_uneven_gate_1 square_pusher_stick_1)
+  (:init
+    (On featured_uneven_block_1 main_table_uneven_block_init_region)
+    (On mass_uneven_gate_1 main_table_narrow_gate_region)
+    (On square_pusher_stick_1 main_table_square_stick_init_region)
+  )
+  (:goal (And (On featured_uneven_block_1 main_table_dummy_goal_region)))
+)

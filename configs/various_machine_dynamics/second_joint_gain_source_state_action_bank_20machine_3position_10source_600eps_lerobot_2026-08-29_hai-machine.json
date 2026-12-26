@@ -1,0 +1,96 @@
+{
+  "schema_version": "ttt4dynamics.second_joint_gain_source_state_action_bank.v1",
+  "name": "second_joint_gain_source_state_action_bank_20machine_3position_10source_600eps_lerobot_2026-08-29_hai-machine",
+  "seed": 20260829,
+  "episode_layout": {
+    "target_machine_count": 20,
+    "grasp_position_count": 3,
+    "source_action_count_per_position": 10,
+    "expected_episodes": 600,
+    "axis_order": ["target_machine", "grasp_position", "source_action"],
+    "candidate_order": [
+      "target-matched source",
+      "nominal gain-1 source",
+      "eight deterministic dynamics-diverse sources"
+    ]
+  },
+  "machine_grid": {
+    "affected_joint_index_zero_based": 1,
+    "affected_joint_human_number": 2,
+    "initial_offset_deg": 0.0,
+    "command_response_gain": [
+      0.5,
+      0.5789473684210527,
+      0.6578947368421053,
+      0.736842105263158,
+      0.8157894736842105,
+      0.8947368421052632,
+      0.9736842105263157,
+      1.0526315789473684,
+      1.131578947368421,
+      1.2105263157894737,
+      1.2894736842105263,
+      1.368421052631579,
+      1.4473684210526314,
+      1.526315789473684,
+      1.6052631578947367,
+      1.6842105263157894,
+      1.763157894736842,
+      1.8421052631578947,
+      1.9210526315789473,
+      2.0
+    ],
+    "nominal_source_gain": 1.0,
+    "unchanged": [
+      "all seven arm-joint initial offsets are zero",
+      "arm-joint response gains except joint index 1 are 1.0",
+      "physical gripper",
+      "object physics"
+    ]
+  },
+  "grasp_positions": [
+    {"index": 0, "label": "visual_left", "source_plate_xy_m": [-0.18, 0.12]},
+    {"index": 1, "label": "visual_center", "source_plate_xy_m": [-0.18, 0.04]},
+    {"index": 2, "label": "visual_right", "source_plate_xy_m": [-0.18, -0.04]}
+  ],
+  "target_plate_xy_m": [0.04, 0.04],
+  "initial_command_perturbation": {
+    "joint_indices_zero_based": [4, 5, 6],
+    "range_deg": [-20.0, 20.0],
+    "sampling": "three-dimensional Latin hypercube over all 600 episodes",
+    "independent_per_episode": true,
+    "unique_sample_count": 600,
+    "semantics": "episode reset diversity, not a machine dynamics offset"
+  },
+  "scene": {
+    "bddl": "generated_bddl/various_machine_dynamics/STATIC_TWO_PLATE_PNP_centered_close_target_2026-08-20_hai-machine.bddl",
+    "physical_grasp": true,
+    "object_attachment": false,
+    "object_qpos_tracking": false
+  },
+  "action": {
+    "shape": 8,
+    "format": "source-native absolute joint targets in radians plus absolute physical gripper command",
+    "replay": "open loop on target dynamics with no online correction"
+  },
+  "timing": {
+    "fps": 20,
+    "accelerated_waypoint_phases": ["approach", "transfer"],
+    "waypoint_stride": 2,
+    "transfer_endpoint_max_substeps": 12,
+    "omitted_phases": ["retreat"],
+    "post_release_settle_frames": 20
+  },
+  "recording": {
+    "resolution": [224, 224],
+    "cameras": ["agentview", "robot0_eye_in_hand"],
+    "video_codec": "h264",
+    "video_crf": 18,
+    "dataset_format": "LeRobot"
+  },
+  "integrity": {
+    "source_program_must_succeed_on_its_own_dynamics": true,
+    "target_failures_are_recorded_not_skipped": true,
+    "preserve_all_600_episode_slots": true
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "name": "libero_push_box_4friction_impulse_position_16pilot_2026-07-20_hai-machine",
+  "output": "data/pushbox/libero_push_box_4friction_impulse_position_16pilot_lerobot_2026-07-20_hai-machine",
+  "repo_id": "libero_push_box_4friction_impulse_position_16pilot_hai_machine",
+  "frictions": [0.01, 0.03, 0.08, 0.13],
+  "episodes_per_friction": 4,
+  "episode_count": 16,
+  "camera_resolution": 224,
+  "fps": 20,
+  "video_crf": 18,
+  "target_visible": false,
+  "controller": {
+    "source": "formal 6-friction phase-synchronized controller",
+    "push_controller_scale": 10.0,
+    "max_push_controller_scale": 20.0,
+    "ramp_steps": 2,
+    "controller_output_scaling": false
+  },
+  "impulse": {
+    "event_hold_profile": "0.5A first frame, A until contact, hold A for h frames, then zero",
+    "fixed_fast_profile": [0.5, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.5, 0.0],
+    "contact_offset_x_m": -0.115,
+    "cases": {
+      "0.010": [
+        {"label": "short", "mode": "event_hold", "A": 0.075, "hold": 3},
+        {"label": "long", "mode": "event_hold", "A": 0.140, "hold": 3}
+      ],
+      "0.030": [
+        {"label": "short", "mode": "event_hold", "A": 0.120, "hold": 3},
+        {"label": "long", "mode": "event_hold", "A": 0.240, "hold": 4}
+      ],
+      "0.080": [
+        {"label": "short", "mode": "fixed_fast", "A": 0.210, "hold": 0},
+        {"label": "long", "mode": "fixed_fast", "A": 0.420, "hold": 0}
+      ],
+      "0.130": [
+        {"label": "short", "mode": "fixed_fast", "A": 0.250, "hold": 0},
+        {"label": "long", "mode": "fixed_fast", "A": 0.470, "hold": 0}
+      ]
+    }
+  },
+  "position_push": {
+    "profile": "smootherstep",
+    "cases_per_friction": [
+      {"label": "short", "distance_m": 0.16, "push_steps": 38, "max_action": 0.12},
+      {"label": "long", "distance_m": 0.36, "push_steps": 58, "max_action": 0.24}
+    ]
+  },
+  "pilot_gate": {
+    "purpose": "Measure actual rollout distance and contact duration before the four-friction formal dataset.",
+    "formal_target_mix": "70 percent impulse and 30 percent sustained position push",
+    "impulse_quality": "brief nonzero action around first contact followed by free box motion",
+    "position_quality": "continuous contact is intentional and explicitly labeled"
+  }
+}

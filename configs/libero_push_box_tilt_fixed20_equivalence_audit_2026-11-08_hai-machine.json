@@ -1,0 +1,22 @@
+{
+  "tilt_config":"configs/libero_push_box_tilt_fixed_actions_20env_main120_mjpeg_2026-11-08_hai-machine.json",
+  "base_config":"configs/libero_event80_fixed_actions_main120_mjpeg_2026-11-08_hai-machine.json",
+  "workers":4,
+  "window_start":65,
+  "window_end_exclusive":105,
+  "motion_window_m":0.5,
+  "strict_visible_x_error_m":0.02,
+  "legacy_visible_x_error_m":0.05,
+  "moving_velocity_rmse_abs_mps":0.03,
+  "moving_velocity_rmse_relative":0.05,
+  "peak_velocity_error_abs_mps":0.03,
+  "peak_velocity_error_relative":0.05,
+  "eef_error_max_m":0.0005,
+  "eef_rotation_error_max_deg":0.1,
+  "contact_frame_error_max":1,
+  "free_decay_min_samples":5,
+  "require_same_contact_burst_count":true,
+  "reference_policy":"Reuse true zero-angle flat rollouts where available. Re-run every other unique equivalent friction exactly; never use the nearest friction level.",
+  "comparison_policy":"Same initialization and complete fixed action arrays; no time warping. Censor both trajectories at table exit or 50cm. Report stopped-distance errors only when both objects actually stop on the table.",
+  "note":"Analytical forward sliding equivalence is not assumed to imply identical collision launch velocities or identical simulator trajectories."
+}

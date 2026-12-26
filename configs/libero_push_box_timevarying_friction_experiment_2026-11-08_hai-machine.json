@@ -1,0 +1,30 @@
+{
+  "purpose": "Feasibility experiment only; no formal training dataset collection.",
+  "base_config": "configs/libero_event80_fixed_actions_main120_mjpeg_2026-11-08_hai-machine.json",
+  "base_collector": "scripts/collect_libero_event80_fixed_actions_main120_mjpeg_2026-11-08_hai-machine.py",
+  "output_root": "outputs/pushbox/timevarying_friction_frame80_2026-11-08_hai-machine",
+  "switch_frame_index": 80,
+  "switch_timing": "Zero-based index: before action 80, after saving its pre-action observation. Frame 80 is the unchanged boundary state; frame 81 first shows the changed dynamics.",
+  "frames_per_rollout": 120,
+  "action_ids": [3, 6],
+  "action_amplitudes": [0.17, 0.32],
+  "constant_frictions": [0.005, 0.02, 0.05, 0.1, 0.15, 0.2],
+  "friction_pairs": [
+    {"before": 0.005, "after": 0.05, "label": "gentle_braking"},
+    {"before": 0.005, "after": 0.2, "label": "strong_braking"},
+    {"before": 0.02, "after": 0.1, "label": "medium_braking"},
+    {"before": 0.05, "after": 0.2, "label": "mid_to_high_braking"},
+    {"before": 0.05, "after": 0.005, "label": "mid_to_low_sliding"},
+    {"before": 0.15, "after": 0.005, "label": "high_to_low_sliding"},
+    {"before": 0.2, "after": 0.02, "label": "very_high_to_low_sliding"}
+  ],
+  "repeat_pair_indices": [1, 5],
+  "noop_friction": 0.05,
+  "expected_rollouts": 32,
+  "save_experiment_trace_as_lerobot": true,
+  "formal_collection_authorized": false,
+  "raw_images_retained": false,
+  "modify_only_original_contact_friction_settings": true,
+  "require_exact_position_velocity_time_continuity_at_switch": true,
+  "require_actual_box_table_contact_mu_matches_schedule": true
+}

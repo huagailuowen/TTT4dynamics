@@ -1,0 +1,208 @@
+{
+  "name": "libero_push_box_play_20demos_2026-07-19_hai-machine",
+  "artifact_type": "video_demo_only_not_a_training_dataset",
+  "output": "outputs/pushbox/demos/libero_push_box_play_20demos_mu0100_2026-07-19_hai-machine",
+  "seed": 20260719,
+  "scene": {
+    "friction_mu": 0.1,
+    "camera_resolution": 224,
+    "fps": 20,
+    "video_crf": 18,
+    "controller_scale": 4.0,
+    "contact_z_m": 0.915,
+    "target_visible": false,
+    "event_triggered_collision_override": false,
+    "physics_collision_policy": "natural_mujoco_contacts_only"
+  },
+  "planner": {
+    "direction_bins": 16,
+    "safe_box_x_m": [-0.39, 0.17],
+    "safe_box_y_m": [-0.23, 0.23],
+    "eef_x_m": [-0.45, 0.34],
+    "eef_y_m": [-0.28, 0.28],
+    "approach_z_m": 1.04,
+    "approach_steps": 18,
+    "descend_steps": 16,
+    "lift_steps": 12,
+    "inter_segment_settle_steps": 8,
+    "initial_hold_steps": 6,
+    "final_hold_steps": 8
+  },
+  "speed_profile_families": {
+    "trapezoid": "bounded acceleration, plateau, bounded deceleration",
+    "sine_bell": "positive half-sine speed envelope",
+    "sudden_accel": "one-frame half peak followed by an immediate peak plateau",
+    "fast_slow_fast": "piecewise high, low, high speed",
+    "periodic": "positive sinusoidal speed modulation without reversal",
+    "filtered_random": "low-pass random positive speed modulation"
+  },
+  "episodes": [
+    {
+      "name": "play_01_east_then_north",
+      "description": "Eastward trapezoid push followed by a lighter northward sine push.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 0.0, "profile": "trapezoid", "peak": 0.23, "steps": 14, "approach_offset_m": 0.15, "expected_box_travel_m": 0.12},
+        {"kind": "pulse", "angle_deg": 90.0, "profile": "sine_bell", "peak": 0.17, "steps": 18, "approach_offset_m": 0.145, "expected_box_travel_m": 0.08}
+      ]
+    },
+    {
+      "name": "play_02_diagonal_22_arc",
+      "description": "A 22.5 degree curved position push followed by an oblique tap.",
+      "segments": [
+        {"kind": "path", "angle_deg": 22.5, "profile": "sine_bell", "steps": 28, "distance_m": 0.19, "curve_m": 0.025, "max_action": 0.12, "approach_offset_m": 0.145, "expected_box_travel_m": 0.11},
+        {"kind": "pulse", "angle_deg": 112.5, "profile": "sudden_accel", "peak": 0.20, "steps": 12, "approach_offset_m": 0.15, "expected_box_travel_m": 0.08}
+      ]
+    },
+    {
+      "name": "play_03_diagonal_45_sudden",
+      "description": "A sudden 45 degree impact followed by a slower counter push.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 45.0, "profile": "sudden_accel", "peak": 0.29, "steps": 13, "approach_offset_m": 0.16, "expected_box_travel_m": 0.16},
+        {"kind": "path", "angle_deg": 225.0, "profile": "trapezoid", "steps": 26, "distance_m": 0.17, "curve_m": 0.0, "max_action": 0.09, "approach_offset_m": 0.14, "expected_box_travel_m": 0.07}
+      ]
+    },
+    {
+      "name": "play_04_diagonal_67_variable",
+      "description": "A 67.5 degree fast-slow-fast push and a short lateral correction.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 67.5, "profile": "fast_slow_fast", "peak": 0.25, "steps": 18, "approach_offset_m": 0.155, "expected_box_travel_m": 0.14},
+        {"kind": "pulse", "angle_deg": -22.5, "profile": "trapezoid", "peak": 0.15, "steps": 13, "approach_offset_m": 0.145, "expected_box_travel_m": 0.06}
+      ]
+    },
+    {
+      "name": "play_05_north_periodic",
+      "description": "Northward periodic-speed contact and a glancing eastward follow-up.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 90.0, "profile": "periodic", "peak": 0.24, "steps": 22, "approach_offset_m": 0.15, "expected_box_travel_m": 0.14},
+        {"kind": "pulse", "angle_deg": 0.0, "profile": "sine_bell", "peak": 0.18, "steps": 16, "approach_offset_m": 0.145, "lateral_offset_m": 0.026, "expected_box_travel_m": 0.07}
+      ]
+    },
+    {
+      "name": "play_06_northwest_112_path",
+      "description": "A 112.5 degree position push with smooth curvature and a weak touch.",
+      "segments": [
+        {"kind": "path", "angle_deg": 112.5, "profile": "filtered_random", "steps": 30, "distance_m": 0.18, "curve_m": -0.03, "max_action": 0.115, "approach_offset_m": 0.145, "expected_box_travel_m": 0.11},
+        {"kind": "pulse", "angle_deg": -67.5, "profile": "sine_bell", "peak": 0.11, "steps": 18, "approach_offset_m": 0.14, "expected_box_travel_m": 0.04}
+      ]
+    },
+    {
+      "name": "play_07_northwest_135_ram",
+      "description": "A bounded northwest ram followed by an eastward settling push.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 135.0, "profile": "sudden_accel", "peak": 0.31, "steps": 12, "approach_offset_m": 0.16, "expected_box_travel_m": 0.16},
+        {"kind": "path", "angle_deg": 0.0, "profile": "trapezoid", "steps": 25, "distance_m": 0.16, "curve_m": 0.0, "max_action": 0.085, "approach_offset_m": 0.14, "expected_box_travel_m": 0.07}
+      ]
+    },
+    {
+      "name": "play_08_westnorth_157_sine",
+      "description": "A 157.5 degree sine-bell push with an offset corner contact.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 157.5, "profile": "sine_bell", "peak": 0.24, "steps": 20, "approach_offset_m": 0.15, "expected_box_travel_m": 0.13},
+        {"kind": "pulse", "angle_deg": 67.5, "profile": "fast_slow_fast", "peak": 0.18, "steps": 16, "approach_offset_m": 0.145, "lateral_offset_m": -0.028, "expected_box_travel_m": 0.07}
+      ]
+    },
+    {
+      "name": "play_09_west_trapezoid",
+      "description": "A westward trapezoid push followed by two short changing-speed taps.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 180.0, "profile": "trapezoid", "peak": 0.22, "steps": 16, "approach_offset_m": 0.15, "expected_box_travel_m": 0.12},
+        {"kind": "pulse", "angle_deg": 135.0, "profile": "periodic", "peak": 0.15, "steps": 14, "approach_offset_m": 0.14, "expected_box_travel_m": 0.06},
+        {"kind": "pulse", "angle_deg": 225.0, "profile": "sudden_accel", "peak": 0.16, "steps": 11, "approach_offset_m": 0.145, "expected_box_travel_m": 0.06}
+      ]
+    },
+    {
+      "name": "play_10_southwest_202_random",
+      "description": "A southwest low-pass random-speed push and an orthogonal correction.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 202.5, "profile": "filtered_random", "peak": 0.25, "steps": 22, "approach_offset_m": 0.15, "expected_box_travel_m": 0.14},
+        {"kind": "path", "angle_deg": 112.5, "profile": "sine_bell", "steps": 25, "distance_m": 0.16, "curve_m": 0.02, "max_action": 0.09, "approach_offset_m": 0.14, "expected_box_travel_m": 0.07}
+      ]
+    },
+    {
+      "name": "play_11_southwest_225_fastslow",
+      "description": "A 225 degree fast-slow-fast impact followed by a gentle return push.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 225.0, "profile": "fast_slow_fast", "peak": 0.27, "steps": 19, "approach_offset_m": 0.155, "expected_box_travel_m": 0.15},
+        {"kind": "pulse", "angle_deg": 45.0, "profile": "sine_bell", "peak": 0.14, "steps": 18, "approach_offset_m": 0.14, "expected_box_travel_m": 0.05}
+      ]
+    },
+    {
+      "name": "play_12_southwest_247_arc",
+      "description": "A 247.5 degree arc-like push and a brief northward tap.",
+      "segments": [
+        {"kind": "path", "angle_deg": 247.5, "profile": "periodic", "steps": 32, "distance_m": 0.19, "curve_m": 0.035, "max_action": 0.12, "approach_offset_m": 0.15, "expected_box_travel_m": 0.12},
+        {"kind": "pulse", "angle_deg": 90.0, "profile": "sudden_accel", "peak": 0.17, "steps": 11, "approach_offset_m": 0.145, "expected_box_travel_m": 0.06}
+      ]
+    },
+    {
+      "name": "play_13_south_periodic",
+      "description": "A southward periodic-speed push followed by a northeast position stroke.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 270.0, "profile": "periodic", "peak": 0.24, "steps": 22, "approach_offset_m": 0.15, "expected_box_travel_m": 0.14},
+        {"kind": "path", "angle_deg": 45.0, "profile": "trapezoid", "steps": 26, "distance_m": 0.17, "curve_m": -0.018, "max_action": 0.09, "approach_offset_m": 0.14, "expected_box_travel_m": 0.07}
+      ]
+    },
+    {
+      "name": "play_14_southeast_292_sudden",
+      "description": "A southeast sudden acceleration and a slower curved side push.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 292.5, "profile": "sudden_accel", "peak": 0.28, "steps": 13, "approach_offset_m": 0.16, "expected_box_travel_m": 0.15},
+        {"kind": "path", "angle_deg": 202.5, "profile": "filtered_random", "steps": 28, "distance_m": 0.17, "curve_m": 0.03, "max_action": 0.10, "approach_offset_m": 0.145, "expected_box_travel_m": 0.08}
+      ]
+    },
+    {
+      "name": "play_15_southeast_315_sine",
+      "description": "A 315 degree sine push followed by a weak corner touch.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 315.0, "profile": "sine_bell", "peak": 0.25, "steps": 20, "approach_offset_m": 0.15, "expected_box_travel_m": 0.14},
+        {"kind": "pulse", "angle_deg": 225.0, "profile": "trapezoid", "peak": 0.12, "steps": 16, "approach_offset_m": 0.14, "lateral_offset_m": 0.03, "expected_box_travel_m": 0.04}
+      ]
+    },
+    {
+      "name": "play_16_eastsouth_337_random",
+      "description": "A 337.5 degree random-speed push and a short counterclockwise correction.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 337.5, "profile": "filtered_random", "peak": 0.25, "steps": 21, "approach_offset_m": 0.15, "expected_box_travel_m": 0.14},
+        {"kind": "pulse", "angle_deg": 67.5, "profile": "fast_slow_fast", "peak": 0.16, "steps": 15, "approach_offset_m": 0.145, "expected_box_travel_m": 0.06}
+      ]
+    },
+    {
+      "name": "play_17_four_side_taps",
+      "description": "Four short push-pause-push contacts from changing sides.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 0.0, "profile": "sudden_accel", "peak": 0.18, "steps": 10, "approach_offset_m": 0.145, "expected_box_travel_m": 0.06},
+        {"kind": "pulse", "angle_deg": 90.0, "profile": "sine_bell", "peak": 0.16, "steps": 14, "approach_offset_m": 0.14, "expected_box_travel_m": 0.05},
+        {"kind": "pulse", "angle_deg": 180.0, "profile": "fast_slow_fast", "peak": 0.17, "steps": 13, "approach_offset_m": 0.145, "expected_box_travel_m": 0.05},
+        {"kind": "pulse", "angle_deg": 270.0, "profile": "periodic", "peak": 0.16, "steps": 15, "approach_offset_m": 0.14, "expected_box_travel_m": 0.05}
+      ]
+    },
+    {
+      "name": "play_18_curves_and_polyline",
+      "description": "Clockwise and counterclockwise curved contacts connected by an oblique stroke.",
+      "segments": [
+        {"kind": "path", "angle_deg": 30.0, "profile": "sine_bell", "steps": 30, "distance_m": 0.18, "curve_m": 0.04, "max_action": 0.115, "approach_offset_m": 0.145, "expected_box_travel_m": 0.10},
+        {"kind": "path", "angle_deg": 150.0, "profile": "fast_slow_fast", "steps": 30, "distance_m": 0.18, "curve_m": -0.04, "max_action": 0.115, "approach_offset_m": 0.145, "expected_box_travel_m": 0.10},
+        {"kind": "path", "angle_deg": -30.0, "profile": "periodic", "steps": 26, "distance_m": 0.16, "curve_m": 0.025, "max_action": 0.10, "approach_offset_m": 0.14, "expected_box_travel_m": 0.07}
+      ]
+    },
+    {
+      "name": "play_19_near_miss_then_recover",
+      "description": "A deliberate near miss followed by a state-aware recovery push and a light correction.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 20.0, "profile": "trapezoid", "peak": 0.22, "steps": 15, "approach_offset_m": 0.15, "lateral_offset_m": 0.085, "expected_box_travel_m": 0.01},
+        {"kind": "pulse", "angle_deg": 20.0, "profile": "sudden_accel", "peak": 0.26, "steps": 14, "approach_offset_m": 0.155, "expected_box_travel_m": 0.13},
+        {"kind": "pulse", "angle_deg": 110.0, "profile": "sine_bell", "peak": 0.13, "steps": 16, "approach_offset_m": 0.14, "expected_box_travel_m": 0.04}
+      ]
+    },
+    {
+      "name": "play_20_long_transport",
+      "description": "A long transport assembled from four natural multi-direction pushes without a visible goal.",
+      "segments": [
+        {"kind": "pulse", "angle_deg": 10.0, "profile": "trapezoid", "peak": 0.24, "steps": 18, "approach_offset_m": 0.15, "expected_box_travel_m": 0.13},
+        {"kind": "path", "angle_deg": 25.0, "profile": "sine_bell", "steps": 30, "distance_m": 0.19, "curve_m": 0.018, "max_action": 0.115, "approach_offset_m": 0.145, "expected_box_travel_m": 0.11},
+        {"kind": "pulse", "angle_deg": -10.0, "profile": "fast_slow_fast", "peak": 0.23, "steps": 18, "approach_offset_m": 0.15, "expected_box_travel_m": 0.12},
+        {"kind": "path", "angle_deg": 15.0, "profile": "periodic", "steps": 28, "distance_m": 0.18, "curve_m": -0.015, "max_action": 0.105, "approach_offset_m": 0.145, "expected_box_travel_m": 0.10}
+      ]
+    }
+  ]
+}

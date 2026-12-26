@@ -1,0 +1,13 @@
+{
+  "base_config": "configs/libero_event80_fixed_actions_main120_mjpeg_2026-11-08_hai-machine.json",
+  "tilt_dataset": "data/pushbox/libero_push_box_tilt_fixed_actions_20env_200eps_main120_mjpeg_lerobot_2026-11-08_hai-machine",
+  "equivalence_audit": "outputs/pushbox/tilt_fixed_actions_20env_2026-11-08_hai-machine/equivalence_audit",
+  "contact_experiment": "outputs/pushbox/tilt_contact_consistency_2026-11-08_hai-machine",
+  "output_root": "outputs/pushbox/tilt_visual_pixel_audit_2026-11-08_hai-machine",
+  "camera_name": "agentview",
+  "image_size": 224,
+  "first_video_frame": 65,
+  "end_video_frame_exclusive": 105,
+  "forward_visibility_limit_m": 0.5,
+  "metric": "Euclidean displacement of projected target body centers, not image intensity MAE or silhouette mismatch. Video frame f uses the diagnostic state after action f-1."
+}

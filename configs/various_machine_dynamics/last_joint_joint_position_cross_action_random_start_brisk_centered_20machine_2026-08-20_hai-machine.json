@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "name": "last_joint_source_state_action_bank_brisk_centered_close_target_2026-08-20_hai-machine",
+  "base_config": "configs/various_machine_dynamics/last_joint_joint_position_cross_action_20machine_2026-08-20_hai-machine.json",
+  "seed": 20260820,
+  "source_plate_xy_m": [
+    -0.18,
+    0.04
+  ],
+  "machine_dynamics_scope": {
+    "affected_joint_indices_zero_based": [
+      6
+    ],
+    "joint6_initial_offset_deg": [
+      -20.0,
+      -15.0,
+      -10.0,
+      -5.0,
+      -2.5,
+      2.5,
+      5.0,
+      10.0,
+      15.0,
+      20.0
+    ],
+    "joint6_command_response_gain": [
+      1.0,
+      0.5
+    ]
+  },
+  "random_initial_pose_scope": {
+    "affected_joint_indices_zero_based": [
+      4,
+      5,
+      6
+    ],
+    "allowed_offset_deg": [
+      -20.0,
+      20.0
+    ],
+    "shared_within_each_four_column_grid": true,
+    "grid_offsets_deg_joint4_joint5_joint6": [
+      [
+        -13.4,
+        7.8,
+        18.1
+      ],
+      [
+        16.2,
+        -11.5,
+        4.6
+      ],
+      [
+        -6.7,
+        19.0,
+        -14.3
+      ]
+    ],
+    "note": "This is reset-state diversity, not an additional machine-dynamics parameter."
+  },
+  "demo": {
+    "actual_machine_indices": [
+      3,
+      10,
+      19
+    ],
+    "candidate_action_sources": {
+      "3": [
+        "self",
+        "nominal",
+        10,
+        16
+      ],
+      "10": [
+        "self",
+        "nominal",
+        3,
+        19
+      ],
+      "19": [
+        "self",
+        "nominal",
+        10,
+        4
+      ]
+    },
+    "video_count": 3,
+    "columns_per_video": 4,
+    "resolution": 224,
+    "fps": 20,
+    "video_crf": 18
+  },
+  "motion_timing": {
+    "approach_waypoint_stride": 2,
+    "gain_compensated_joint6_feedforward": true,
+    "intermediate_waypoint_substeps": 1,
+    "phase_endpoint_max_substeps": {
+      "approach": 16,
+      "descend": 24,
+      "lift": 12,
+      "transfer": 12,
+      "lower": 24
+    },
+    "omitted_phases": [
+      "retreat"
+    ],
+    "post_release_settle_frames": 20,
+    "gain_compensated_joint6_phases": [],
+    "intermediate_max_substeps": {
+      "approach": 8,
+      "descend": 8,
+      "lift": 8,
+      "transfer": 8,
+      "lower": 4
+    },
+    "source_program_requires_physical_pnp_success": true,
+    "accelerated_phases": [
+      "approach",
+      "transfer"
+    ]
+  },
+  "target_plate_xy_m": [
+    0.04,
+    0.04
+  ]
+}

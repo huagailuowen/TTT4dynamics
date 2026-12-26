@@ -1,0 +1,92 @@
+{
+  "name": "libero_push_box_play_3friction_300eps_lerobot_2026-07-20_hai-machine",
+  "output": "data/pushbox/libero_push_box_play_3friction_300eps_lerobot_2026-07-20_hai-machine",
+  "repo_id": "libero_push_box_play_3friction_300eps_hai_machine",
+  "seed": 20260720300,
+  "episode_count": 300,
+  "episodes_per_friction": 100,
+  "frictions": [0.02, 0.08, 0.15],
+  "scene": {
+    "camera_resolution": 224,
+    "fps": 20,
+    "video_crf": 18,
+    "target_visible": false,
+    "controller": "OSC_POSE",
+    "controller_scale": 4.0,
+    "contact_z_m": 0.915,
+    "event_triggered_collision_override": false,
+    "physics_collision_policy": "natural_mujoco_contacts_only"
+  },
+  "action_bins": {
+    "gentle_impulse": [0.06, 0.16],
+    "medium_impulse": [0.17, 0.30],
+    "strong_impulse": [0.31, 0.43],
+    "maximum_impulse": [0.44, 0.50]
+  },
+  "family_counts_by_friction": {
+    "0.020": {
+      "gentle_impulse": 30,
+      "medium_impulse": 18,
+      "strong_impulse": 12,
+      "maximum_impulse": 10,
+      "multi_impulse_play": 10,
+      "position_push": 7,
+      "profiled_push": 5,
+      "glancing_impulse": 3,
+      "near_miss": 5
+    },
+    "0.080": {
+      "gentle_impulse": 18,
+      "medium_impulse": 22,
+      "strong_impulse": 18,
+      "maximum_impulse": 12,
+      "multi_impulse_play": 10,
+      "position_push": 7,
+      "profiled_push": 5,
+      "glancing_impulse": 3,
+      "near_miss": 5
+    },
+    "0.150": {
+      "gentle_impulse": 18,
+      "medium_impulse": 20,
+      "strong_impulse": 20,
+      "maximum_impulse": 12,
+      "multi_impulse_play": 10,
+      "position_push": 7,
+      "profiled_push": 5,
+      "glancing_impulse": 3,
+      "near_miss": 5
+    }
+  },
+  "planner": {
+    "box_x_m": [-0.43, 0.34],
+    "box_y_m": [-0.26, 0.26],
+    "eef_x_m": [-0.46, 0.36],
+    "eef_y_m": [-0.30, 0.30],
+    "approach_z_m": 1.055,
+    "approach_steps": 30,
+    "descend_steps": 28,
+    "lift_steps": 18,
+    "maximum_episode_frames": 560,
+    "direction_bins": 16,
+    "direction_policy": "resample among explicit bins; never silently reflect a requested direction"
+  },
+  "quality": {
+    "retry_current_episode_with_new_seed": true,
+    "resume_existing_dataset": true,
+    "intended_contact_accepts": ["sampled contact", "box displacement above 1mm", "box speed above 0.03m/s"],
+    "strong_min_box_speed_mps": 0.16,
+    "maximum_min_box_speed_mps": 0.24,
+    "low_friction_maximum_min_displacement_m": 0.20,
+    "near_miss_max_displacement_m": 0.003,
+    "record_failures_as_explicit_near_miss_family": true
+  },
+  "data": {
+    "format": "LeRobot",
+    "image_keys": ["observation.images.agent", "observation.images.wrist"],
+    "action_names": ["dx", "dy", "dz", "dax", "day", "daz", "gripper_open"],
+    "action_semantics": "relative OSC_POSE command; rotation remains zero for this push-only dataset",
+    "alignment": "observation_t and action_t before env.step, followed by observation_tp1",
+    "video_rate": "native 20Hz; no demo-only time warp"
+  }
+}

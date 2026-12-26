@@ -1,0 +1,203 @@
+{
+  "name": "libero_push_box_dense_play_4friction_50each_200eps_lerobot_2026-07-20_hai-machine",
+  "purpose": "Dense, continuous, multi-action push-box play for action-conditioned world-model training.",
+  "output": "data/various_actions/libero_push_box_dense_play_4friction_50each_200eps_lerobot_2026-07-20_hai-machine",
+  "repo_id": "libero_push_box_dense_play_4friction_50each_200eps_hai_machine",
+  "seed": 20260720,
+  "episode_count": 200,
+  "episodes_per_friction": 50,
+  "frictions": [0.004, 0.025, 0.07, 0.13],
+  "family_counts_per_friction": {
+    "long_impulse_play": 10,
+    "mixed_transport_play": 5,
+    "miss_contrast_play": 35
+  },
+  "family_segment_templates": {
+    "long_impulse_play": [
+      "touch",
+      "impulse_long",
+      "path_short",
+      "impulse_long",
+      "curve_medium",
+      "impulse_long",
+      "impulse_medium"
+    ],
+    "mixed_transport_play": [
+      "impulse_short",
+      "path_long",
+      "impulse_long",
+      "touch",
+      "impulse_medium",
+      "impulse_long",
+      "curve_short"
+    ],
+    "miss_contrast_play": [
+      "intentional_miss",
+      "impulse_long",
+      "touch",
+      "impulse_long",
+      "path_short",
+      "impulse_long",
+      "curve_medium"
+    ]
+  },
+  "scene": {
+    "camera_resolution": 224,
+    "fps": 20,
+    "video_crf": 18,
+    "controller": "OSC_POSE",
+    "controller_scale": 10.0,
+    "contact_z_m": 0.915,
+    "target_visible": false,
+    "physics_collision_policy": "native MuJoCo contacts only; no collision disabling, velocity injection, or object-state override"
+  },
+  "planner": {
+    "low_clearance_z_m": 1.0,
+    "contact_z_m": 0.915,
+    "approach_max_steps": 52,
+    "descend_max_steps": 20,
+    "lift_max_steps": 14,
+    "initial_observation_steps": 2,
+    "inter_segment_settle_steps": [4, 6],
+    "long_impulse_settle_steps": [12, 18],
+    "target_tolerance_m": 0.004,
+    "eef_x_m": [-0.42, 0.18],
+    "eef_y_m": [-0.24, 0.24],
+    "safe_box_x_m": [-0.34, 0.10],
+    "safe_box_y_m": [-0.18, 0.18],
+    "hard_box_x_m": [-0.44, 0.28],
+    "hard_box_y_m": [-0.25, 0.25]
+  },
+  "sampling": {
+    "direction_bins": 16,
+    "direction_jitter_deg": 8.0,
+    "off_center_contact_m": [-0.01, 0.01],
+    "intentional_miss_lateral_m": [0.078, 0.096],
+    "pulse_approach_offset_m": [0.155, 0.165],
+    "low_friction_pulse_approach_offset_m": [0.085, 0.105],
+    "touch_approach_offset_m": [0.1, 0.115],
+    "path_approach_offset_m": [0.1, 0.12],
+    "low_friction_touch_approach_offset_m": [0.055, 0.075],
+    "low_friction_path_approach_offset_m": [0.055, 0.075],
+    "path_distance_m": {
+      "short": [0.13, 0.18],
+      "medium": [0.18, 0.25],
+      "long": [0.32, 0.42]
+    },
+    "path_steps": {
+      "short": [16, 22],
+      "medium": [22, 29],
+      "long": [28, 36]
+    },
+    "curve_m": {
+      "short": [0.018, 0.032],
+      "medium": [0.028, 0.05]
+    },
+    "pulse_post_contact_steps": {
+      "weak": [2, 3],
+      "short": [4, 5],
+      "medium": [6, 8],
+      "long": [8, 10]
+    },
+    "pulse_max_precontact_steps": {
+      "weak": 42,
+      "short": 34,
+      "medium": 28,
+      "long": 24
+    },
+    "pulse_max_precontact_steps_by_friction": {
+      "0.004": {
+        "weak": 60,
+        "short": 50,
+        "medium": 45,
+        "long": 24
+      }
+    },
+    "speed_profiles": [
+      "trapezoid",
+      "sine_bell",
+      "sudden_accel",
+      "fast_slow_fast",
+      "periodic",
+      "filtered_random"
+    ]
+  },
+  "peak_action_ranges": {
+    "0.004": {
+      "weak": [0.008, 0.016],
+      "short": [0.015, 0.028],
+      "medium": [0.025, 0.04],
+      "long": [0.09, 0.12]
+    },
+    "0.025": {
+      "weak": [0.015, 0.03],
+      "short": [0.03, 0.055],
+      "medium": [0.055, 0.1],
+      "long": [0.12, 0.17]
+    },
+    "0.070": {
+      "weak": [0.03, 0.05],
+      "short": [0.05, 0.09],
+      "medium": [0.1, 0.16],
+      "long": [0.18, 0.24]
+    },
+    "0.130": {
+      "weak": [0.05, 0.08],
+      "short": [0.08, 0.14],
+      "medium": [0.16, 0.24],
+      "long": [0.25, 0.34]
+    }
+  },
+  "position_max_action_ranges": {
+    "0.004": {
+      "short": [0.018, 0.032],
+      "medium": [0.025, 0.045],
+      "long": [0.05, 0.08]
+    },
+    "0.025": {
+      "short": [0.03, 0.06],
+      "medium": [0.05, 0.09],
+      "long": [0.08, 0.13]
+    },
+    "0.070": {
+      "short": [0.04, 0.08],
+      "medium": [0.07, 0.12],
+      "long": [0.1, 0.17]
+    },
+    "0.130": {
+      "short": [0.05, 0.1],
+      "medium": [0.09, 0.15],
+      "long": [0.13, 0.2]
+    }
+  },
+  "quality_gate": {
+    "max_eef_target_error_m": 0.02,
+    "min_contact_segments": 6,
+    "min_box_path_length_m": 0.015,
+    "min_long_segment_displacement_m": 0.28,
+    "max_long_segment_displacement_m": 0.45,
+    "min_long_displacement_segments": 2,
+    "min_long_displacement_segments_by_friction": {
+      "0.004": 1,
+      "0.025": 1,
+      "0.070": 1,
+      "0.130": 1
+    },
+    "min_impulse_displacement_m": 0.32,
+    "min_long_impulse_segments": 1,
+    "max_unintentional_miss_segments": 0,
+    "min_effective_action_fraction": 0.5,
+    "max_idle_action_fraction": 0.3,
+    "max_high_idle_fraction": 0.05,
+    "min_frames_per_episode": 120,
+    "max_frames_per_episode": 900
+  },
+  "recording": {
+    "format": "LeRobot",
+    "video_codec": "h264",
+    "jpeg_quality": 95,
+    "transition_alignment": "observation_t + action_t -> observation_tp1",
+    "resumable": true,
+    "retry_policy": "discard only the current unsaved episode buffer and resample with a new seed"
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "name": "last_joint_joint_position_cross_action_20machine_2026-08-20_hai-machine",
+  "seed": 20260820,
+  "controller": "JOINT_POSITION",
+  "affected_joint_indices_zero_based": [6],
+  "source_object_position": {
+    "description": "one fixed far-center source plate and payload position",
+    "source_plate_xy_m": [-0.18, 0.0]
+  },
+  "machine_grid": {
+    "joint6_initial_offset_deg": [-20.0, -15.0, -10.0, -5.0, -2.5, 2.5, 5.0, 10.0, 15.0, 20.0],
+    "joint6_command_response_gain": [1.0, 0.5],
+    "machine_count": 20,
+    "note": "The 0.5 machine executes half of the published joint-6 normalized position command. Other arm joints are unchanged."
+  },
+  "future_dataset_design": {
+    "object_position_count": 1,
+    "actual_machine_count": 20,
+    "candidate_action_count_per_machine": 10,
+    "episode_count": 200,
+    "count_note": "With the new single fixed object position the Cartesian product is 20 x 1 x 10 = 200, not 600. Three repeats per pair would restore 600 episodes."
+  },
+  "demo": {
+    "actual_machine_indices": [3, 10, 19],
+    "candidate_action_sources": {
+      "3": ["self", "nominal", 10, 16],
+      "10": ["self", "nominal", 3, 19],
+      "19": ["self", "nominal", 10, 4]
+    },
+    "grid_video_count": 3,
+    "columns_per_video": 4,
+    "camera_resolution": 224,
+    "fps": 20,
+    "video_crf": 18
+  }
+}

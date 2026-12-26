@@ -1,0 +1,16 @@
+{
+  "experiment": "crop_existing_libero_plus_push_box_segmented40_3env_to_160frames",
+  "source_dataset_root": "data/pushbox_various_env/libero_plus_push_box_event_tap_segmented40_10action_3env_hidden_lerobot_A500_offset160_stop_2026-07-27_hai-machine",
+  "output_dataset_root": "data/pushbox_various_env/libero_plus_push_box_event_tap_segmented40_10action_3env_hidden_lerobot_A500_offset160_stop_cropped160frames_2026-07-27_hai-machine",
+  "lerobot_subdirectory": "hidden_straight_lerobot",
+  "frame_count": 160,
+  "fps": 20,
+  "video_trim_mode": "h264_stream_copy_exact_frame_count",
+  "video_workers": 8,
+  "phase_start_frames": {
+    "approach": 0,
+    "descend": 35,
+    "push": 70
+  },
+  "policy": "Crop the first 160 frames from each already-generated episode. Do not rerun simulation and do not modify the source dataset."
+}

@@ -1,0 +1,56 @@
+<mujoco model="mass_uneven_featured_rectangular_block">
+  <asset>
+    <material name="uneven_shell" rgba="0.83 0.74 0.55 1" specular="0.18" shininess="0.25"/>
+    <material name="logo_red" rgba="0.91 0.12 0.10 1"/>
+    <material name="logo_blue" rgba="0.06 0.32 0.92 1"/>
+    <material name="logo_yellow" rgba="0.98 0.72 0.04 1"/>
+    <material name="logo_green" rgba="0.04 0.68 0.31 1"/>
+  </asset>
+  <worldbody>
+    <body>
+      <body name="object" pos="0 0 0">
+        <geom name="block_collision" type="box" pos="0 0 0.020" size="0.080 0.040 0.020"
+              mass="0.180" friction="0.005 0.002 0.0001" solref="0.006 1"
+              solimp="0.995 0.995 0.001" contype="1" conaffinity="1" group="0" rgba="0 0 0 0"/>
+        <!-- Four invisible internal ballasts create a fixed, strongly uneven COM. -->
+        <geom name="red_corner_ballast" type="box" pos="-0.055 -0.026 0.020" size="0.010 0.008 0.014"
+              mass="0.060" contype="0" conaffinity="0" group="0" rgba="0 0 0 0"/>
+        <geom name="blue_corner_ballast" type="box" pos="0.055 -0.026 0.020" size="0.010 0.008 0.014"
+              mass="0.120" contype="0" conaffinity="0" group="0" rgba="0 0 0 0"/>
+        <geom name="yellow_corner_ballast" type="box" pos="-0.055 0.026 0.020" size="0.010 0.008 0.014"
+              mass="0.220" contype="0" conaffinity="0" group="0" rgba="0 0 0 0"/>
+        <geom name="green_corner_ballast" type="box" pos="0.055 0.026 0.020" size="0.010 0.008 0.014"
+              mass="0.400" contype="0" conaffinity="0" group="0" rgba="0 0 0 0"/>
+
+        <geom name="block_visual" type="box" pos="0 0 0.020" size="0.080 0.040 0.020"
+              mass="0" contype="0" conaffinity="0" group="1" material="uneven_shell"/>
+        <geom name="red_corner_patch" type="box" pos="-0.055 -0.026 0.041" size="0.020 0.012 0.001"
+              mass="0" contype="0" conaffinity="0" group="1" rgba="0.98 0.88 0.82 1"/>
+        <geom name="red_circle_logo" type="cylinder" pos="-0.055 -0.026 0.043" size="0.009 0.0015"
+              mass="0" contype="0" conaffinity="0" group="1" material="logo_red"/>
+
+        <geom name="blue_corner_patch" type="box" pos="0.055 -0.026 0.041" size="0.020 0.012 0.001"
+              mass="0" contype="0" conaffinity="0" group="1" rgba="0.82 0.90 1.00 1"/>
+        <geom name="blue_bar_logo_a" type="box" pos="0.049 -0.026 0.043" size="0.003 0.009 0.0015"
+              mass="0" contype="0" conaffinity="0" group="1" material="logo_blue"/>
+        <geom name="blue_bar_logo_b" type="box" pos="0.061 -0.026 0.043" size="0.003 0.009 0.0015"
+              mass="0" contype="0" conaffinity="0" group="1" material="logo_blue"/>
+
+        <geom name="yellow_corner_patch" type="box" pos="-0.055 0.026 0.041" size="0.020 0.012 0.001"
+              mass="0" contype="0" conaffinity="0" group="1" rgba="1.00 0.96 0.76 1"/>
+        <geom name="yellow_cross_logo_h" type="box" pos="-0.055 0.026 0.043" size="0.010 0.003 0.0015"
+              mass="0" contype="0" conaffinity="0" group="1" material="logo_yellow"/>
+        <geom name="yellow_cross_logo_v" type="box" pos="-0.055 0.026 0.043" size="0.003 0.010 0.0015"
+              mass="0" contype="0" conaffinity="0" group="1" material="logo_yellow"/>
+
+        <geom name="green_corner_patch" type="box" pos="0.055 0.026 0.041" size="0.020 0.012 0.001"
+              mass="0" contype="0" conaffinity="0" group="1" rgba="0.79 0.98 0.84 1"/>
+        <geom name="green_diamond_logo" type="box" pos="0.055 0.026 0.043" size="0.007 0.007 0.0015"
+              quat="0.9238795 0 0 0.3826834" mass="0" contype="0" conaffinity="0" group="1" material="logo_green"/>
+      </body>
+      <site name="bottom_site" pos="0 0 0" size="0.003" rgba="0 0 0 0"/>
+      <site name="top_site" pos="0 0 0.044" size="0.003" rgba="0 0 0 0"/>
+      <site name="horizontal_radius_site" pos="0.080 0.040 0.020" size="0.003" rgba="0 0 0 0"/>
+    </body>
+  </worldbody>
+</mujoco>

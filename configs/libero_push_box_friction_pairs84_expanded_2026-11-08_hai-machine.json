@@ -1,0 +1,23 @@
+{
+  "purpose": "Expand effective fixed-frame84 friction pairs; experiments only, no formal training dataset.",
+  "base_config": "configs/libero_event80_fixed_actions_main120_mjpeg_2026-11-08_hai-machine.json",
+  "output_root": "outputs/pushbox/friction_pairs84_expanded_2026-11-08_hai-machine",
+  "workers": 4,
+  "candidate_frames": [84],
+  "action_ids": [0,1,2,3,4,5,6,7,8,9],
+  "constant_frictions": [0.02,0.05,0.08,0.12],
+  "friction_pairs": [
+    {"before":0.02,"after":0.005}, {"before":0.02,"after":0.08}, {"before":0.02,"after":0.2},
+    {"before":0.05,"after":0.005}, {"before":0.05,"after":0.02}, {"before":0.05,"after":0.1}, {"before":0.05,"after":0.2},
+    {"before":0.08,"after":0.005}, {"before":0.08,"after":0.02}, {"before":0.08,"after":0.2},
+    {"before":0.12,"after":0.02}, {"before":0.12,"after":0.2}
+  ],
+  "expected_rollouts": 160,
+  "moving_speed_threshold_mps": 0.03,
+  "motion_window_m": 0.5,
+  "training_end_frame_index": 105,
+  "minimum_visible_position_effect_m": 0.005,
+  "minimum_visible_velocity_effect_mps": 0.05,
+  "formal_collection_authorized": false,
+  "monitor_process": false
+}

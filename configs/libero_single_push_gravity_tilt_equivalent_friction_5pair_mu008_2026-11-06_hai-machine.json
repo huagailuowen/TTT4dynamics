@@ -1,0 +1,48 @@
+{
+  "experiment": "Single-object straight push: gravity tilt versus equivalent horizontal friction; bounded-table final preview",
+  "source_script": "scripts/collect_libero_push_box_event_tap_segmented80_10action_lerobot_2026-07-05_hai-machine.py",
+  "base_friction_mu": 0.08,
+  "gravity_magnitude_mps2": 9.81,
+  "slope_to_friction_ratios": [
+    -0.4,
+    -0.2,
+    0.0,
+    0.2,
+    0.4
+  ],
+  "angle_rule": "theta = atan(ratio * base_mu); positive theta accelerates along positive x",
+  "equivalent_mu_rule": "mu_eff = base_mu * cos(theta) - sin(theta), for positive-x sliding",
+  "actions": [
+    {
+      "action_id": 3,
+      "A": 0.17,
+      "push_steps": 10,
+      "label": "medium_weak"
+    },
+    {
+      "action_id": 6,
+      "A": 0.32,
+      "push_steps": 10,
+      "label": "medium_strong"
+    }
+  ],
+  "seed": 0,
+  "fps": 20,
+  "camera_resolution": 224,
+  "canonical_object_quaternion_wxyz": [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+  ],
+  "recorded_push_frames": 240,
+  "recorded_rest_frames": 100,
+  "recorded_free_slide_frames": 120,
+  "rest_limits": {
+    "maximum_xy_displacement_m": 0.001,
+    "maximum_final_second_speed_mps": 0.001
+  },
+  "release_policy": "Use each action's reference event-stop frame; disable only robot-object collisions after release, preserving table contact",
+  "encoding": "All-I H.264, fixed QP18, no lookahead, no MB-tree; preserve raw PNGs",
+  "formal_dataset_started": false
+}

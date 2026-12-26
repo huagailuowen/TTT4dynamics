@@ -1,0 +1,32 @@
+{
+  "base_config_path": "configs/libero_two_box_mass_linear_theory_30mass_noleak_2026-08-27_hai-machine.json",
+  "dataset_type": "libero_two_box_mass_linear_theory_30mass_fixedheight_randomseed_lerobot_hai-machine",
+  "canonical_object_center_z_m": 0.90896,
+  "action_height_offsets_m": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],
+  "visual_no_leak_policy": {
+    "controlled_audit_seed": 20260827,
+    "formal_background_seed_rng_seed": 20260828,
+    "formal_background_seeds_are_preselected": true,
+    "formal_background_seed_selection_uses_rollout_outcomes": false,
+    "height_assignment": "one canonical physical height shared by every mass and action",
+    "read_settled_target_z": false,
+    "global_controlled_agent_first_frame_unique_hash_count_required": 1,
+    "global_controlled_wrist_first_frame_unique_hash_count_required": 1,
+    "physical_pose_tolerance_m": 1e-12,
+    "physical_quaternion_tolerance": 1e-12,
+    "physical_velocity_tolerance_mps": 1e-12,
+    "formal_collection_requires_passed_controlled_preflight": true,
+    "formal_collection_rechecks_physical_state_every_episode": true,
+    "video_encoding": "H.264 CRF 0 lossless; JPEG source quality 100"
+  },
+  "sampling_policy": {
+    "environment_count": 30,
+    "episodes_per_environment": 9,
+    "episode_count": 270,
+    "background_seed_assignment": "independent fixed-RNG draw before all rollouts",
+    "outcome_conditioned_selection": false,
+    "outcome_conditioned_rejection": false,
+    "replacement_after_rollout": false,
+    "retain_offscreen_and_near_zero_motion": true
+  }
+}
