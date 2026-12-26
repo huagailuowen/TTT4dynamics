@@ -1,0 +1,21 @@
+{
+  "purpose": "Preview only. Do not collect the full 80-environment dataset until user approval.",
+  "source_dataset": "data/pushbox/libero_push_box_event_tap_segmented80_10action_hidden_lerobot_A500_offset160_stop_2026-07-05_hai-machine",
+  "source_collector": "scripts/collect_libero_push_box_event_tap_segmented80_10action_lerobot_2026-07-05_hai-machine.py",
+  "seed": 0,
+  "reference_friction": 0.08,
+  "preview_friction_targets": [0.002, 0.05, 0.08, 0.1, 0.15, 0.2],
+  "fixed_stop_offsets_from_push_start": [13, 10, 9, 8, 7, 6, 5, 5, 5, 4],
+  "include_action014_stop12_comparison": true,
+  "action_policy": "Choose one recorded event80 episode per action with the selected fixed stop duration; choose the candidate friction nearest 0.08. Freeze its entire 7D action array, not only dx or the stop frame. Replay it identically in every friction. No event can affect control, duration, filtering or retry behavior.",
+  "initialization": "Snapshot the complete original seeded reset/preposition state at mu=0.08, including the old actual box pose, velocities and controller/gripper reference. Restore that state in all environments; do not move the box to a new nominal pose.",
+  "physics": "Original event80 geometry, mass, friction schedule, controller scaling and collisions. Vertical gravity only; no gravity-field modification or collision ban.",
+  "encoding": {
+    "codec": "ffv1", "container": "matroska", "extension": ".mkv",
+    "pixel_format": "bgr0", "level": "3", "coder": "-2", "context": "0",
+    "gop_size": 1, "slices": "4", "slicecrc": "1", "threads": 1,
+    "retain_raw_images": false
+  },
+  "comparison": "Compare old measured final forward/planar distances against fresh fixed-action rollouts at the same friction and action. Flag table exits and separately report safe-table motion and [65:105] observable motion. A14 stop12 is an explicitly separate diagnostic variant, not a second primary action.",
+  "formal_collection_authorized": false
+}

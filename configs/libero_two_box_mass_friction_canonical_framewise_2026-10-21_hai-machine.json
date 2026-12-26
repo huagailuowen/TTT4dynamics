@@ -1,0 +1,23 @@
+{
+  "source_output_root": "data/mass_friction/balanced100env_20mass_20friction_9action_2026-07-18_hai-machine",
+  "canonical_initialization": {
+    "reference_target_mass_kg": 0.25,
+    "reference_friction_mu": 0.01,
+    "reference_seed": 20260718,
+    "object_quaternion_wxyz": [0.0, 0.0, 0.0, 1.0],
+    "table_clearance_m": 0.0,
+    "zero_all_initial_velocities": true,
+    "require_identical_raw_first_frames": true,
+    "require_identical_observation_state": true
+  },
+  "encoding": {
+    "codec": "h264",
+    "pixel_format": "yuv420p",
+    "gop_size": 1,
+    "b_frames": 0,
+    "constant_qp": 18,
+    "lookahead": 0,
+    "mbtree": false,
+    "retain_lossless_png_frames": true
+  }
+}

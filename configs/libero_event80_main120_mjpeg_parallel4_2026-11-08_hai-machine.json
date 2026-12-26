@@ -1,0 +1,11 @@
+{
+  "base_config": "configs/libero_event80_fixed_actions_main120_mjpeg_2026-11-08_hai-machine.json",
+  "collector": "scripts/collect_libero_event80_fixed_actions_main120_mjpeg_2026-11-08_hai-machine.py",
+  "workers": 4,
+  "previous_tmux_session": "event80_main120_mjpeg_1108",
+  "worker_tmux_prefix": "event80_main120_p4_1108_w",
+  "preserve_completed_baseline": true,
+  "monitor_process": false,
+  "merge_without_reencoding": true,
+  "cleanup_owned_shards_after_verified_merge": true
+}

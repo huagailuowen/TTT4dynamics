@@ -138,6 +138,31 @@ Training trajectories do not have to be single independent episodes. They should
 
 This reset/carry rule is part of the training design. It should not be hard-coded as “reset after every episode.”
 
+## Released Simulation Datasets
+
+These are the simulation datasets behind the released world-model checkpoints: the T2-z simulation main table plus the two rebuttal models. Each full dataset is archived on ModelScope as `huagailuowen/T2-z-ckpt/dataset/<checkpoint>.tar.zst`; `dataset/SOURCES.tsv` there records the original path, file count and SHA256. All datasets are LeRobot v2.1.
+
+| Checkpoint | Task | Dataset | Episodes | Simulator / env code | Collector and config |
+| --- | --- | --- | ---: | --- | --- |
+| `sim_pushbox_friction` | Push-box friction (Event80) | `libero_push_box_event_tap_segmented80_10action_hidden_lerobot_A500_offset160_stop_2026-07-05_hai-machine` | 800 | LIBERO + `ttt4dynamics/push_box_libero.py` | `scripts/collect_libero_push_box_event_tap_segmented80_10action_lerobot_2026-07-05_hai-machine.py`; `configs/libero_push_box_70fric_9action_fixed_scene_highforce_2026-07-02_hai-machine.json` |
+| `sim_gravity` | Gravity platform | `change_gravity_lerobot_v21` | 800 | LIBERO / MuJoCo (gravity set per episode, hidden from video and task text) | `scripts/collect_libero_change_gravity_segmented80_10speed_lerobot_v21_2026-07-10_hai-machine.py` |
+| `sim_mass_collision` | Two-box collision, 30 masses | `libero_two_box_collision_9speed_30mass_linear_theory_distance_noleak_270eps_lerobot_2026-08-27_hai-machine` | 270 | LIBERO + `ttt4dynamics/push_box_libero.py` | `scripts/collect_libero_two_box_mass_linear_theory_30mass_noleak_lerobot_2026-08-27_hai-machine.py` (reuses `..._20mass_linear_theory_distance_lerobot_2026-07-17_hai-machine.py`); `configs/libero_two_box_mass_linear_theory_30mass_noleak_2026-08-27_hai-machine.json` |
+| `sim_light_switch` | Light switch, independent controls | `robomme_light_switch_independent_controls_random8_fixed_close_buttons_no_pause_random_initial_absolute_eef_200eps_hai-machine_lerobot` | 200 | RoboMME (ManiSkill 3.0.0b21, SAPIEN 3.0.2); **not in this repo** | [`huagailuowen/RoboMME`](https://github.com/huagailuowen/RoboMME) `scripts/collect_causal_light_switch_independent_controls_random8_lerobot_hai_machine.py` (commit `85e7367`) |
+| `sim_mass_balance` | Mass balance beam, 30 ratios | `libero_mass_balance_workspace_random_30ratio_15support_450eps_combined_train20_test10_nominal_z_absolute_eef_lerobot_2026-09-02_hai-machine` | 450 | LIBERO + `ttt4dynamics/push_box_libero.py` + generated beam XML/BDDL | `scripts/collect_libero_mass_balance_30ratio_combined_split_lerobot_2026-09-02_hai-machine.py --config configs/mass_balance_workspace_random_30ratio_15support_450eps_combined_split_2026-09-02_hai-machine.json` |
+| `sim_mass_friction` | Two-box mass x friction, 100 envs | `libero_two_box_mass_friction_balanced100env_9action_900eps_lerobot_2026-07-18_hai-machine` | 900 | LIBERO + `ttt4dynamics/push_box_libero.py` | `scripts/collect_libero_two_box_mass_friction_balanced100env_9action_lerobot_2026-07-18_hai-machine.py` (reuses `..._boundary_3mass_3friction_9action_...py`); `configs/libero_two_box_mass_friction_balanced100env_9action_2026-07-18_hai-machine.json` |
+| `sim_multi_background` | Push-box friction, 5 random backgrounds | `libero_plus_push_box_event80_matched_physics_5randombackground_30friction_10action_1500eps_adaptive_end_2026-08-19_hai-machine` | 1500 | LIBERO-plus scenes + `assets/libero_plus_event80_overlay/` | `scripts/collect_libero_plus_push_box_event80_matched_physics_5randombackground_30friction_10action_1500eps_adaptive_end_lerobot_2026-08-19_hai-machine.sh`, which runs `..._adaptive_end_lerobot_2026-08-19_hai-machine.py` through `run_libero_plus_without_optional_magickwand_2026-08-05_hai-machine.py`; config of the same name in `configs/` |
+| `rebuttal_friction_main120` | Push-box friction, fixed actions, 120 frames | `libero_push_box_fixed_actions_segmented80_10action_hidden_main120_mjpeg_lerobot_2026-11-08_hai-machine` | 800 | LIBERO + the Event80 collector | `scripts/collect_libero_event80_main120_mjpeg_parallel4_2026-11-08_hai-machine.py` (4 workers), which runs `collect_libero_event80_fixed_actions_main120_mjpeg_2026-11-08_hai-machine.py` (builds on `..._ffv1_preview_...py` and the 2026-07-05 Event80 collector); configs `libero_event80_main120_mjpeg_parallel4_...json`, `libero_event80_fixed_actions_main120_mjpeg_...json` |
+| `rebuttal_mass_friction_canonical` | Two-box mass x friction, canonical initial state, framewise | `libero_two_box_canonical_framewise_900eps_lerobot` | 900 | LIBERO + the 2026-07-18 mass x friction collector | `scripts/collect_libero_two_box_mass_friction_canonical_framewise_lerobot_2026-10-21_hai-machine.py` + `scripts/libero_two_box_canonical_initial_state_2026-10-21_hai-machine.py`; `configs/libero_two_box_mass_friction_canonical_framewise_2026-10-21_hai-machine.json` |
+
+Environment code versions used for collection:
+
+- LIBERO: `Lifelong-Robot-Learning/LIBERO` at `8f1084e`, with robosuite 1.4.0 and MuJoCo 2.3.7. The runtime config is `configs/libero_runtime_2026-07-18_hai-machine/config.yaml` (passed through `LIBERO_CONFIG_PATH`).
+- LIBERO-plus (multi-background only): `sylvestf/LIBERO-plus` at `4976dc3`.
+- RoboMME (light switch only): `huagailuowen/RoboMME` at `85e7367`, with ManiSkill 3.0.0b21 and SAPIEN 3.0.2.
+- LeRobot writer: the vendored LeRobot dataset code in FastWAM (`huagailuowen/FastWAM-TTT` at `8c7371d`).
+
+Collectors write absolute output paths from the original machine into their metadata. To regenerate a dataset, set `--output-root` (or `--output` for mass balance). The rebuttal friction launcher instead reads `output_root` from its config and is driven with `--launch`, `--status` and `--merge`.
+
 ## Contributions
 
 - Uses Fast-WAM-style video prediction / future-video latents as the initial world-prediction representation for dynamic VLA control.

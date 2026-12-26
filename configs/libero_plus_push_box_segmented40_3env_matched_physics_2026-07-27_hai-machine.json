@@ -1,0 +1,446 @@
+{
+  "experiment": "LIBERO-Plus three official visual environments with segmented80-identical PushBox physics and control",
+  "source_physics_dataset": "data/pushbox/libero_push_box_event_tap_segmented80_10action_hidden_lerobot_A500_offset160_stop_2026-07-05_hai-machine",
+  "source_visual_preview": "outputs/pushbox/libero_plus_official_assets_full_trajectory_preview",
+  "target_visible": false,
+  "split": "three_official_visual_environments_hidden_straight",
+  "camera_resolution": 224,
+  "fps": 20,
+  "friction_schedule": {
+    "description": "Exact half-density version of segmented80: 30/40/10 becomes 15/20/5",
+    "segments": [
+      {
+        "start": 0.002,
+        "stop": 0.05,
+        "count": 15,
+        "endpoint": false
+      },
+      {
+        "start": 0.05,
+        "stop": 0.15,
+        "count": 20,
+        "endpoint": false
+      },
+      {
+        "start": 0.15,
+        "stop": 0.2,
+        "count": 5,
+        "endpoint": true
+      }
+    ],
+    "expected_count": 40
+  },
+  "actions": [
+    {
+      "action_id": 0,
+      "A": 0.08,
+      "push_steps": 16,
+      "description": "lowest segmented80 anchor that reaches from 0.16 m offset"
+    },
+    {
+      "action_id": 1,
+      "A": 0.11,
+      "push_steps": 12,
+      "description": "segmented80 mid-low"
+    },
+    {
+      "action_id": 2,
+      "A": 0.14,
+      "push_steps": 10,
+      "description": "segmented80 mid-low dense"
+    },
+    {
+      "action_id": 3,
+      "A": 0.17,
+      "push_steps": 10,
+      "description": "segmented80 mid dense"
+    },
+    {
+      "action_id": 4,
+      "A": 0.21,
+      "push_steps": 10,
+      "description": "segmented80 middle preview anchor"
+    },
+    {
+      "action_id": 5,
+      "A": 0.26,
+      "push_steps": 10,
+      "description": "segmented80 mid-high dense"
+    },
+    {
+      "action_id": 6,
+      "A": 0.32,
+      "push_steps": 10,
+      "description": "segmented80 mid-high dense"
+    },
+    {
+      "action_id": 7,
+      "A": 0.34,
+      "push_steps": 10,
+      "description": "segmented80 clean high bridge"
+    },
+    {
+      "action_id": 8,
+      "A": 0.36,
+      "push_steps": 10,
+      "description": "segmented80 clean high"
+    },
+    {
+      "action_id": 9,
+      "A": 0.5,
+      "push_steps": 10,
+      "description": "segmented80 maximum stable high-force action"
+    }
+  ],
+  "preview": {
+    "frictions": [
+      0.02,
+      0.1,
+      0.18
+    ],
+    "action_ids": [
+      0,
+      4,
+      9
+    ],
+    "expected_episode_count": 27,
+    "comparison_video_layout": "env00 top, env01 middle, env02 bottom"
+  },
+  "formal": {
+    "environment_count": 3,
+    "episodes_per_environment": 400,
+    "expected_episode_count": 1200,
+    "enabled_only_after_preview_approval": true
+  },
+  "segmented80_control": {
+    "contact_offset_x_m": -0.16,
+    "approach_steps": 35,
+    "descend_steps": 35,
+    "profile_rule": "[0.5] + [1.0] * (push_steps - 3) + [0.5, 0.0]",
+    "contact_move_m": 0.001,
+    "contact_speed_mps": 0.03,
+    "trigger_vx_ratio": 2.2,
+    "max_contact_hold": 3,
+    "hold_after_contact": 0,
+    "after_mode": "stop"
+  },
+  "canonical_physics": {
+    "source": "compiled classic segmented80 cream_cheese_1 probe on this machine",
+    "configured_init_xy_m": [
+      -0.245,
+      -0.035
+    ],
+    "compiled_initial_free_joint_qpos": [
+      -0.27096511458805767,
+      -0.02847272505424355,
+      0.935,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ],
+    "robot_arm_joint_qpos": [
+      0.0,
+      -0.161037389,
+      0.0,
+      -2.44459747,
+      0.0,
+      2.2267522,
+      0.7853981633974483
+    ],
+    "robot_gripper_joint_qpos": [
+      0.020833,
+      -0.020833
+    ],
+    "robot_reset_eef_xyz_m": [
+      -0.2084646605658236,
+      0.0,
+      1.1732794757296403
+    ],
+    "body_mass_kg": 0.006193808164454399,
+    "body_inertia_kg_m2": [
+      4.34440839921837e-06,
+      3.569412694767001e-06,
+      1.1047214138871006e-06
+    ],
+    "body_ipos_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "body_iquat_wxyz": [
+      0.7071067811865476,
+      0.0,
+      0.7071067811865476,
+      0.0
+    ],
+    "collision_type": "box",
+    "collision_half_size_local_m": [
+      0.008936,
+      0.021336,
+      0.040608
+    ],
+    "collision_pos_local_m": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "collision_quat_local_wxyz": [
+      0.7071067811865476,
+      0.0,
+      0.7071067811865476,
+      0.0
+    ],
+    "collision_solref": [
+      0.001,
+      1.0
+    ],
+    "collision_solimp": [
+      0.998,
+      0.998,
+      0.001,
+      0.5,
+      2.0
+    ],
+    "collision_condim": 3,
+    "collision_margin_m": 0.0,
+    "collision_gap_m": 0.0,
+    "friction_torsional": 0.004,
+    "friction_rolling": 0.0001,
+    "table_geometry_and_friction": "unchanged from the classic segmented80 LIBERO scene"
+  },
+  "environments": [
+    {
+      "environment_index": 0,
+      "environment_id": "env00_official_hope_butter_classic_wood",
+      "source_preview_case": "ep00_official_hope_butter_mu0200_a00_+000deg_A050",
+      "background_preset_id": "plus_kitchen_classic_wood",
+      "object_variant": {
+        "object_id": 0,
+        "name": "official_hope_butter",
+        "display_name": "Butter Box",
+        "bddl_type": "butter",
+        "asset_xml": "stable_hope_objects/butter/butter.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.00871,
+          0.01977,
+          0.03809
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      }
+    },
+    {
+      "environment_index": 1,
+      "environment_id": "env01_official_hope_cream_cheese_brick",
+      "source_preview_case": "ep01_official_hope_cream_cheese_mu0800_a04_+000deg_A250",
+      "background_preset_id": "plus_kitchen_brick",
+      "object_variant": {
+        "object_id": 1,
+        "name": "official_hope_cream_cheese",
+        "display_name": "Cream Cheese Box",
+        "bddl_type": "cream_cheese",
+        "asset_xml": "stable_hope_objects/cream_cheese/cream_cheese.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.008936,
+          0.021336,
+          0.040608
+        ],
+        "native_collision_pos_local_m": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      }
+    },
+    {
+      "environment_index": 2,
+      "environment_id": "env02_official_hope_chocolate_pudding_table_marble",
+      "source_preview_case": "ep08_official_hope_chocolate_pudding_mu0500_a08_+000deg_A500",
+      "background_preset_id": "plus_kitchen_table_marble",
+      "object_variant": {
+        "object_id": 2,
+        "name": "official_hope_chocolate_pudding",
+        "display_name": "Chocolate Pudding Box",
+        "bddl_type": "chocolate_pudding",
+        "asset_xml": "stable_hope_objects/chocolate_pudding/chocolate_pudding.xml",
+        "visual_pose_quat_wxyz": [
+          0.5,
+          0.5,
+          0.5,
+          0.5
+        ],
+        "native_collision_half_size_local_m": [
+          0.01371,
+          0.02316,
+          0.0401
+        ],
+        "native_collision_pos_local_m": [
+          -0.0005,
+          0.0,
+          0.00063
+        ],
+        "native_collision_quat_local_wxyz": [
+          0.7071067811865476,
+          0.0,
+          0.7071067811865476,
+          0.0
+        ]
+      }
+    }
+  ],
+  "background_randomization": {
+    "mode": "libero_plus_official_rich_scene_col_albedo_only",
+    "minimum_object_table_rgb_distance": 0.25,
+    "presets": [
+      {
+        "preset_id": "plus_kitchen_classic_wood",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style.xml",
+        "floor_style": "tile_grigia_caldera",
+        "wall_style": "gray-plaster",
+        "table_texture_file": "textures/martin_novak_wood_table.png",
+        "table_rgb": [
+          0.63,
+          0.49,
+          0.35
+        ],
+        "lighting": {
+          "name": "neutral_daylight",
+          "diffuse_scale": 1.0,
+          "ambient_scale": 1.0,
+          "specular_scale": 1.0,
+          "diffuse_tint": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "ambient_tint": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "specular_tint": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "position_offset_m": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "preset_id": "plus_kitchen_brick",
+        "arena_xml": "scenes/kitchen_bg_Bricks02_COL_VAR1_6K.xml",
+        "floor_style": "brick-col",
+        "wall_style": "cream",
+        "table_texture_file": "textures/Bricks02_COL_VAR1_6K.png",
+        "table_rgb": [
+          0.48,
+          0.31,
+          0.24
+        ],
+        "lighting": {
+          "name": "bright_cool",
+          "diffuse_scale": 1.18,
+          "ambient_scale": 1.35,
+          "specular_scale": 0.9,
+          "diffuse_tint": [
+            0.92,
+            0.97,
+            1.0
+          ],
+          "ambient_tint": [
+            0.9,
+            0.96,
+            1.0
+          ],
+          "specular_tint": [
+            0.95,
+            0.98,
+            1.0
+          ],
+          "position_offset_m": [
+            0.2,
+            -0.1,
+            0.05
+          ]
+        }
+      },
+      {
+        "preset_id": "plus_kitchen_table_marble",
+        "arena_xml": "scenes/libero_kitchen_tabletop_base_style_table_marble.xml",
+        "floor_style": "marble01-col",
+        "wall_style": "brick-col",
+        "table_texture_file": "textures/Marble01_COL_3K.png",
+        "table_rgb": [
+          0.7,
+          0.68,
+          0.66
+        ],
+        "lighting": {
+          "name": "low_warm",
+          "diffuse_scale": 0.66,
+          "ambient_scale": 0.82,
+          "specular_scale": 0.8,
+          "diffuse_tint": [
+            1.0,
+            0.76,
+            0.58
+          ],
+          "ambient_tint": [
+            1.0,
+            0.84,
+            0.68
+          ],
+          "specular_tint": [
+            1.0,
+            0.86,
+            0.72
+          ],
+          "position_offset_m": [
+            -0.35,
+            0.15,
+            -0.1
+          ]
+        }
+      }
+    ],
+    "lighting_control": "Per-environment runtime diffuse, ambient, specular, and light-position control"
+  },
+  "recording": {
+    "format": "LeRobot",
+    "video_codec": "h264",
+    "video_crf": 18,
+    "jpeg_quality": 98
+  }
+}
